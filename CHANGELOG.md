@@ -1,11 +1,14 @@
 # Changelog
 
-## Unreleased
+## 2.0.0 — Unreleased
 
-- Present the project with a short description, research explanation, setup steps, and website screenshots.
-- Include the Costco analysis walkthrough and SQL example queries.
-- Include optional Vercel build settings.
+- Use Python 3.14, Node.js 26 LTS and PostgreSQL 17.11 for builds and verification.
+- Start all 484 company histories with two consecutive quarters and retain future additions.
+- Link report selection to all six tabs, supporting evidence and measurable business proposals.
+- Move builds to PostgreSQL and validate SEC imports, calculated fourth quarters and report continuity.
+- Add an optional weekday refresh, pull request checks and verified static exports for GitHub Pages and Vercel.
 
+See the [release notes](docs/release.md) for the review checklist and reporting exceptions.
 
 ## 1.0.0 — 2026-10-29
 
