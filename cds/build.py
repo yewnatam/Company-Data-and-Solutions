@@ -8,6 +8,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 
 from .ingest import collect, normalize
+from .history import attach
 from .reports import export_reports, import_reports
 from .analysis import export_analyses, import_analyses
 
@@ -126,6 +127,7 @@ def build(root: Path):
         db = make_database(root, supported)
         try:
             payload = export_database(db, counts)
+            attach(db, root, payload)
         finally:
             db.close()
         payload["publications"] = json.loads((root / "data/publications.json").read_text(encoding="utf-8"))
