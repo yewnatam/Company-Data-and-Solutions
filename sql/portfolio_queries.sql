@@ -1,5 +1,4 @@
--- Run after: python3 -m cds build
--- Database: .build/companies.sqlite3
+-- Run with python -m cds queries
 -- These queries use the same published/SEC fallback views as annual comparisons.
 
 -- 1. How did Costco's revenue and earnings change?
@@ -9,9 +8,9 @@ SELECT
     prior_period.end AS prior_year_end,
     r.metric,
     r.concept AS measure_definition,
-    ROUND(r.current_value / 1000000000.0, 3) AS current_usd_billions,
-    ROUND(r.prior_value / 1000000000.0, 3) AS prior_usd_billions,
-    ROUND(r.change_percent, 2) AS change_percent
+    ROUND((r.current_value / 1000000000.0)::numeric, 3) AS current_usd_billions,
+    ROUND((r.prior_value / 1000000000.0)::numeric, 3) AS prior_usd_billions,
+    ROUND((r.change_percent)::numeric, 2) AS change_percent
 FROM companies AS c
 JOIN reported_comparisons AS r ON r.cik = c.cik
 JOIN periods AS current_period ON current_period.cik = c.cik AND current_period.position = 0
@@ -25,9 +24,9 @@ SELECT
     c.name,
     p.end AS current_year_end,
     revenue.concept AS revenue_definition,
-    ROUND(revenue.change_percent, 2) AS revenue_change_percent,
-    ROUND(income.absolute_change / 1000000000.0, 3) AS income_change_usd_billions,
-    ROUND(ratio.income_to_revenue_percent, 2) AS income_to_revenue_percent
+    ROUND((revenue.change_percent)::numeric, 2) AS revenue_change_percent,
+    ROUND((income.absolute_change / 1000000000.0)::numeric, 3) AS income_change_usd_billions,
+    ROUND((ratio.income_to_revenue_percent)::numeric, 2) AS income_to_revenue_percent
 FROM companies AS c
 JOIN periods AS p ON p.cik = c.cik AND p.position = 0
 JOIN reported_comparisons AS revenue ON revenue.cik = c.cik AND revenue.metric = 'revenue'

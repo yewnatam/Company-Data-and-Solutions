@@ -1,5 +1,3 @@
-PRAGMA foreign_keys = ON;
-
 CREATE TABLE companies (
     cik INTEGER PRIMARY KEY CHECK (cik > 0),
     name TEXT NOT NULL,
@@ -23,9 +21,9 @@ CREATE TABLE periods (
     cik INTEGER NOT NULL REFERENCES companies(cik),
     position INTEGER NOT NULL CHECK (position IN (0, 1)),
     start TEXT NOT NULL,
-    end TEXT NOT NULL,
+    "end" TEXT NOT NULL,
     PRIMARY KEY (cik, position),
-    CHECK (start < end)
+    CHECK (start < "end")
 );
 
 CREATE TABLE facts (
@@ -33,7 +31,7 @@ CREATE TABLE facts (
     position INTEGER NOT NULL,
     metric TEXT NOT NULL CHECK (metric IN ('revenue','income','operating','cash','capex','eps')),
     concept TEXT NOT NULL,
-    value REAL NOT NULL,
+    value DOUBLE PRECISION NOT NULL,
     unit TEXT NOT NULL CHECK (unit IN ('USD','USD-per-shares')),
     accession TEXT NOT NULL,
     source_file TEXT NOT NULL,
@@ -83,8 +81,8 @@ CREATE TABLE report_evidence (
 CREATE TABLE published_financials (
     cik INTEGER NOT NULL,
     metric TEXT NOT NULL CHECK (metric IN ('revenue','income','operating','cash','capex','eps')),
-    current_value REAL NOT NULL,
-    prior_value REAL NOT NULL,
+    current_value DOUBLE PRECISION NOT NULL,
+    prior_value DOUBLE PRECISION NOT NULL,
     label TEXT NOT NULL,
     unit TEXT NOT NULL CHECK (unit IN ('USD','USD-per-shares')),
     source_id TEXT NOT NULL,
@@ -124,7 +122,7 @@ CREATE TABLE bank_revenue_components (
     cik INTEGER NOT NULL,
     position INTEGER NOT NULL CHECK (position IN (0,1)),
     component TEXT NOT NULL CHECK (component IN ('net_interest_income','noninterest_income')),
-    value REAL NOT NULL,
+    value DOUBLE PRECISION NOT NULL,
     source_id TEXT NOT NULL,
     PRIMARY KEY (cik, position, component),
     FOREIGN KEY (cik, source_id) REFERENCES report_sources(cik, source_id)
