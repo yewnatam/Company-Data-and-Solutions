@@ -2,7 +2,7 @@
 
 Explore quarterly earnings for **484 companies**. Select a quarter to see what changed, how the business could respond, and which figures support that interpretation.
 
-[Open the live website](https://yewnatam.github.io/Company-Data-and-Solutions/) · [Financial methodology](docs/architecture.md) · [SQL walkthrough](docs/analysis_walkthrough.md) · [Release notes](docs/release.md)
+[Open the live website](https://company-data-solutions.vercel.app/) · [Financial methodology](docs/architecture.md) · [SQL walkthrough](docs/analysis_walkthrough.md) · [Release notes](docs/release.md)
 
 ![CDS home page with company search, quick reports and sector browsing](docs/images/home.png)
 
