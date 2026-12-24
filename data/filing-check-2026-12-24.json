@@ -1,0 +1,12 @@
+{
+  "as_of": "2026-12-24",
+  "source": "https://data.sec.gov/submissions/",
+  "issuers_checked": 484,
+  "newer_periods_in_10Q_10K_20F_or_transition_filings": 0,
+  "unreviewed_newer_item_202_events": 0,
+  "additional_6K_review": {
+    "TSM": "11 filings after the October earnings release. Latest period end November 30. No later full quarter."
+  },
+  "starting_quarters": 968,
+  "scope": "Submission dates and period availability. Underlying financial figures come from the saved statements and releases."
+}

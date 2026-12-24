@@ -1,0 +1,2431 @@
+{
+  "asof": "2026-12-23",
+  "checked": 484,
+  "failed": 0,
+  "added": 1492,
+  "issuers": {
+    "66740": {
+      "symbol": "MMM",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "91142": {
+      "symbol": "AOS",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "1800": {
+      "symbol": "ABT",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "1551152": {
+      "symbol": "ABBV",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "1467373": {
+      "symbol": "ACN",
+      "added": 5,
+      "through": "2026-11-30"
+    },
+    "796343": {
+      "symbol": "ADBE",
+      "added": 4,
+      "through": "2026-11-27"
+    },
+    "2488": {
+      "symbol": "AMD",
+      "added": 3,
+      "through": "2026-09-26"
+    },
+    "874761": {
+      "symbol": "AES",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "4977": {
+      "symbol": "AFL",
+      "added": 3,
+      "through": "2026-09-30",
+      "review": "Additional disclosure checked separately. See docs/verification.md."
+    },
+    "1090872": {
+      "symbol": "A",
+      "added": 4,
+      "through": "2026-10-31"
+    },
+    "2969": {
+      "symbol": "APD",
+      "added": 4,
+      "through": "2026-09-30"
+    },
+    "1559720": {
+      "symbol": "ABNB",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "1086222": {
+      "symbol": "AKAM",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "915913": {
+      "symbol": "ALB",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "1035443": {
+      "symbol": "ARE",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "1097149": {
+      "symbol": "ALGN",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "1579241": {
+      "symbol": "ALLE",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "352541": {
+      "symbol": "LNT",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "899051": {
+      "symbol": "ALL",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "1652044": {
+      "symbol": "GOOGL",
+      "added": 1,
+      "through": "2026-09-30"
+    },
+    "764180": {
+      "symbol": "MO",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "1018724": {
+      "symbol": "AMZN",
+      "added": 1,
+      "through": "2026-09-30"
+    },
+    "1002910": {
+      "symbol": "AEE",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "4904": {
+      "symbol": "AEP",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "4962": {
+      "symbol": "AXP",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "5272": {
+      "symbol": "AIG",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "1053507": {
+      "symbol": "AMT",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "1410636": {
+      "symbol": "AWK",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "820027": {
+      "symbol": "AMP",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "1037868": {
+      "symbol": "AME",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "318154": {
+      "symbol": "AMGN",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "820313": {
+      "symbol": "APH",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "6281": {
+      "symbol": "ADI",
+      "added": 4,
+      "through": "2026-10-31"
+    },
+    "315293": {
+      "symbol": "AON",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "1858681": {
+      "symbol": "APO",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "320193": {
+      "symbol": "AAPL",
+      "added": 2,
+      "through": "2026-09-26"
+    },
+    "6951": {
+      "symbol": "AMAT",
+      "added": 4,
+      "through": "2026-10-25"
+    },
+    "1751008": {
+      "symbol": "APP",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "1521332": {
+      "symbol": "APTV",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "947484": {
+      "symbol": "ACGL",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "7084": {
+      "symbol": "ADM",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "1176948": {
+      "symbol": "ARES",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "1596532": {
+      "symbol": "ANET",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "354190": {
+      "symbol": "AJG",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "1267238": {
+      "symbol": "AIZ",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "732717": {
+      "symbol": "T",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "731802": {
+      "symbol": "ATO",
+      "added": 4,
+      "through": "2026-09-30"
+    },
+    "769397": {
+      "symbol": "ADSK",
+      "added": 3,
+      "through": "2026-10-31"
+    },
+    "8670": {
+      "symbol": "ADP",
+      "added": 5,
+      "through": "2026-09-30"
+    },
+    "866787": {
+      "symbol": "AZO",
+      "added": 5,
+      "through": "2026-11-21"
+    },
+    "8818": {
+      "symbol": "AVY",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "1069183": {
+      "symbol": "AXON",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "1701605": {
+      "symbol": "BKR",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "9389": {
+      "symbol": "BALL",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "70858": {
+      "symbol": "BAC",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "10456": {
+      "symbol": "BAX",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "10795": {
+      "symbol": "BDX",
+      "added": 4,
+      "through": "2026-09-30"
+    },
+    "1067983": {
+      "symbol": "BRK.B",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "764478": {
+      "symbol": "BBY",
+      "added": 3,
+      "through": "2026-10-31"
+    },
+    "842023": {
+      "symbol": "TECH",
+      "added": 5,
+      "through": "2026-09-30"
+    },
+    "875045": {
+      "symbol": "BIIB",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "2012383": {
+      "symbol": "BLK",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "1393818": {
+      "symbol": "BX",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "1512673": {
+      "symbol": "XYZ",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "1664703": {
+      "symbol": "BE",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "1390777": {
+      "symbol": "BNY",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "12927": {
+      "symbol": "BA",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "1075531": {
+      "symbol": "BKNG",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "885725": {
+      "symbol": "BSX",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "14272": {
+      "symbol": "BMY",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "1730168": {
+      "symbol": "AVGO",
+      "added": 4,
+      "through": "2026-11-01"
+    },
+    "1383312": {
+      "symbol": "BR",
+      "added": 5,
+      "through": "2026-09-30",
+      "review": "Additional disclosure checked separately. See docs/verification.md."
+    },
+    "79282": {
+      "symbol": "BRO",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "14693": {
+      "symbol": "BF.B",
+      "added": 2,
+      "through": "2026-10-31"
+    },
+    "1996862": {
+      "symbol": "BG",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "1037540": {
+      "symbol": "BXP",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "1043277": {
+      "symbol": "CHRW",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "813672": {
+      "symbol": "CDNS",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "906345": {
+      "symbol": "CPT",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "927628": {
+      "symbol": "COF",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "721371": {
+      "symbol": "CAH",
+      "added": 5,
+      "through": "2026-09-30"
+    },
+    "815097": {
+      "symbol": "CCL",
+      "added": 4,
+      "through": "2026-11-30"
+    },
+    "1783180": {
+      "symbol": "CARR",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "1690820": {
+      "symbol": "CVNA",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "726958": {
+      "symbol": "CASY",
+      "added": 2,
+      "through": "2026-10-31"
+    },
+    "18230": {
+      "symbol": "CAT",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "1374310": {
+      "symbol": "CBOE",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "1138118": {
+      "symbol": "CBRE",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "1402057": {
+      "symbol": "CDW",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "1140859": {
+      "symbol": "COR",
+      "added": 4,
+      "through": "2026-09-30"
+    },
+    "1071739": {
+      "symbol": "CNC",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "1130310": {
+      "symbol": "CNP",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "1324404": {
+      "symbol": "CF",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "1100682": {
+      "symbol": "CRL",
+      "added": 3,
+      "through": "2026-09-26"
+    },
+    "316709": {
+      "symbol": "SCHW",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "1091667": {
+      "symbol": "CHTR",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "93410": {
+      "symbol": "CVX",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "1058090": {
+      "symbol": "CMG",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "896159": {
+      "symbol": "CB",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "313927": {
+      "symbol": "CHD",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "936395": {
+      "symbol": "CIEN",
+      "added": 4,
+      "through": "2026-10-31"
+    },
+    "1739940": {
+      "symbol": "CI",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "20286": {
+      "symbol": "CINF",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "723254": {
+      "symbol": "CTAS",
+      "added": 2,
+      "through": "2026-11-30"
+    },
+    "858877": {
+      "symbol": "CSCO",
+      "added": 5,
+      "through": "2026-10-24"
+    },
+    "831001": {
+      "symbol": "C",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "759944": {
+      "symbol": "CFG",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "21076": {
+      "symbol": "CLX",
+      "added": 5,
+      "through": "2026-09-30"
+    },
+    "1156375": {
+      "symbol": "CME",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "811156": {
+      "symbol": "CMS",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "21344": {
+      "symbol": "KO",
+      "added": 3,
+      "through": "2026-10-02"
+    },
+    "1058290": {
+      "symbol": "CTSH",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "820318": {
+      "symbol": "COHR",
+      "added": 5,
+      "through": "2026-09-30"
+    },
+    "1679788": {
+      "symbol": "COIN",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "21665": {
+      "symbol": "CL",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "1166691": {
+      "symbol": "CMCSA",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "1035983": {
+      "symbol": "FIX",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "1163165": {
+      "symbol": "COP",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "1047862": {
+      "symbol": "ED",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "16918": {
+      "symbol": "STZ",
+      "added": 2,
+      "through": "2026-08-31"
+    },
+    "1868275": {
+      "symbol": "CEG",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "711404": {
+      "symbol": "COO",
+      "added": 4,
+      "through": "2026-10-31"
+    },
+    "900075": {
+      "symbol": "CPRT",
+      "added": 5,
+      "through": "2026-10-31"
+    },
+    "24741": {
+      "symbol": "GLW",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "1175454": {
+      "symbol": "CPAY",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "1057352": {
+      "symbol": "CSGP",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "909832": {
+      "symbol": "COST",
+      "added": 5,
+      "through": "2026-11-22"
+    },
+    "849395": {
+      "symbol": "CRH",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "1535527": {
+      "symbol": "CRWD",
+      "added": 3,
+      "through": "2026-10-31"
+    },
+    "1051470": {
+      "symbol": "CCI",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "277948": {
+      "symbol": "CSX",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "26172": {
+      "symbol": "CMI",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "64803": {
+      "symbol": "CVS",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "882184": {
+      "symbol": "DHI",
+      "added": 4,
+      "through": "2026-09-30"
+    },
+    "313616": {
+      "symbol": "DHR",
+      "added": 3,
+      "through": "2026-09-25"
+    },
+    "1561550": {
+      "symbol": "DDOG",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "927066": {
+      "symbol": "DVA",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "910521": {
+      "symbol": "DECK",
+      "added": 2,
+      "through": "2026-09-30"
+    },
+    "315189": {
+      "symbol": "DE",
+      "added": 4,
+      "through": "2026-11-01"
+    },
+    "1571996": {
+      "symbol": "DELL",
+      "added": 3,
+      "through": "2026-10-30"
+    },
+    "27904": {
+      "symbol": "DAL",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "1090012": {
+      "symbol": "DVN",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "1093557": {
+      "symbol": "DXCM",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "1539838": {
+      "symbol": "FANG",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "1297996": {
+      "symbol": "DLR",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "29534": {
+      "symbol": "DG",
+      "added": 3,
+      "through": "2026-10-30"
+    },
+    "935703": {
+      "symbol": "DLTR",
+      "added": 3,
+      "through": "2026-10-31"
+    },
+    "715957": {
+      "symbol": "D",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "1286681": {
+      "symbol": "DPZ",
+      "added": 3,
+      "through": "2026-09-06"
+    },
+    "1792789": {
+      "symbol": "DASH",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "29905": {
+      "symbol": "DOV",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "1751788": {
+      "symbol": "DOW",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "1326160": {
+      "symbol": "DUK",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "1666700": {
+      "symbol": "DD",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "1551182": {
+      "symbol": "ETN",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "1065088": {
+      "symbol": "EBAY",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "1415404": {
+      "symbol": "ECHO",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "31462": {
+      "symbol": "ECL",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "827052": {
+      "symbol": "EIX",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "1099800": {
+      "symbol": "EW",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "1156039": {
+      "symbol": "ELV",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "105634": {
+      "symbol": "EME",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "32604": {
+      "symbol": "EMR",
+      "added": 4,
+      "through": "2026-09-30"
+    },
+    "65984": {
+      "symbol": "ETR",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "821189": {
+      "symbol": "EOG",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "33213": {
+      "symbol": "EQT",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "33185": {
+      "symbol": "EFX",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "1101239": {
+      "symbol": "EQIX",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "922621": {
+      "symbol": "ERIE",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "920522": {
+      "symbol": "ESS",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "1001250": {
+      "symbol": "EL",
+      "added": 5,
+      "through": "2026-09-30"
+    },
+    "1095073": {
+      "symbol": "EG",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "1711269": {
+      "symbol": "EVRG",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "1474432": {
+      "symbol": "P",
+      "added": 3,
+      "through": "2026-11-01"
+    },
+    "72741": {
+      "symbol": "ES",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "1109357": {
+      "symbol": "EXC",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "895126": {
+      "symbol": "EXE",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "1324424": {
+      "symbol": "EXPE",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "746515": {
+      "symbol": "EXPD",
+      "added": 3,
+      "through": "2026-09-30",
+      "review": "Additional disclosure checked separately. See docs/verification.md."
+    },
+    "1289490": {
+      "symbol": "EXR",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "1048695": {
+      "symbol": "FFIV",
+      "added": 4,
+      "through": "2026-09-30"
+    },
+    "1013237": {
+      "symbol": "FDS",
+      "added": 5,
+      "through": "2026-11-30"
+    },
+    "814547": {
+      "symbol": "FICO",
+      "added": 4,
+      "through": "2026-09-30"
+    },
+    "815556": {
+      "symbol": "FAST",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "34903": {
+      "symbol": "FRT",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "1048911": {
+      "symbol": "FDX",
+      "added": 1,
+      "through": "2026-09-30"
+    },
+    "2082247": {
+      "symbol": "FDXF",
+      "added": 1,
+      "through": "2026-09-30"
+    },
+    "2011641": {
+      "symbol": "FERG",
+      "added": 4,
+      "through": "2026-09-30"
+    },
+    "1136893": {
+      "symbol": "FIS",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "1274494": {
+      "symbol": "FSLR",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "1031296": {
+      "symbol": "FE",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "798354": {
+      "symbol": "FISV",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "866374": {
+      "symbol": "FLEX",
+      "added": 2,
+      "through": "2026-09-25"
+    },
+    "37996": {
+      "symbol": "F",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "1262039": {
+      "symbol": "FTNT",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "1659166": {
+      "symbol": "FTV",
+      "added": 3,
+      "through": "2026-10-02"
+    },
+    "1754301": {
+      "symbol": "FOXA",
+      "added": 5,
+      "through": "2026-09-30"
+    },
+    "38777": {
+      "symbol": "BEN",
+      "added": 4,
+      "through": "2026-09-30"
+    },
+    "831259": {
+      "symbol": "FCX",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "1121788": {
+      "symbol": "GRMN",
+      "added": 3,
+      "through": "2026-09-26"
+    },
+    "749251": {
+      "symbol": "IT",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "40545": {
+      "symbol": "GE",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "1932393": {
+      "symbol": "GEHC",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "1996810": {
+      "symbol": "GEV",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "849399": {
+      "symbol": "GEN",
+      "added": 2,
+      "through": "2026-10-02"
+    },
+    "1474735": {
+      "symbol": "GNRC",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "40533": {
+      "symbol": "GD",
+      "added": 3,
+      "through": "2026-10-04"
+    },
+    "40704": {
+      "symbol": "GIS",
+      "added": 2,
+      "through": "2026-11-29"
+    },
+    "1467858": {
+      "symbol": "GM",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "40987": {
+      "symbol": "GPC",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "882095": {
+      "symbol": "GILD",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "1123360": {
+      "symbol": "GPN",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "320335": {
+      "symbol": "GL",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "1609711": {
+      "symbol": "GDDY",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "886982": {
+      "symbol": "GS",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "45012": {
+      "symbol": "HAL",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "874766": {
+      "symbol": "HIG",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "46080": {
+      "symbol": "HAS",
+      "added": 3,
+      "through": "2026-09-27"
+    },
+    "860730": {
+      "symbol": "HCA",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "765880": {
+      "symbol": "DOC",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "1000228": {
+      "symbol": "HSIC",
+      "added": 3,
+      "through": "2026-09-26"
+    },
+    "47111": {
+      "symbol": "HSY",
+      "added": 3,
+      "through": "2026-09-27"
+    },
+    "1645590": {
+      "symbol": "HPE",
+      "added": 4,
+      "through": "2026-10-31"
+    },
+    "1585689": {
+      "symbol": "HLT",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "354950": {
+      "symbol": "HD",
+      "added": 3,
+      "through": "2026-11-01"
+    },
+    "773840": {
+      "symbol": "HON",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "48465": {
+      "symbol": "HRL",
+      "added": 4,
+      "through": "2026-10-25"
+    },
+    "1070750": {
+      "symbol": "HST",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "4281": {
+      "symbol": "HWM",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "47217": {
+      "symbol": "HPQ",
+      "added": 4,
+      "through": "2026-10-31"
+    },
+    "48898": {
+      "symbol": "HUBB",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "49071": {
+      "symbol": "HUM",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "49196": {
+      "symbol": "HBAN",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "1501585": {
+      "symbol": "HII",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "51143": {
+      "symbol": "IBM",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "832101": {
+      "symbol": "IEX",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "874716": {
+      "symbol": "IDXX",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "49826": {
+      "symbol": "ITW",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "1110803": {
+      "symbol": "ILMN",
+      "added": 3,
+      "through": "2026-09-27"
+    },
+    "879169": {
+      "symbol": "INCY",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "1699150": {
+      "symbol": "IR",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "1145197": {
+      "symbol": "PODD",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "50863": {
+      "symbol": "INTC",
+      "added": 3,
+      "through": "2026-09-26"
+    },
+    "1381197": {
+      "symbol": "IBKR",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "1571949": {
+      "symbol": "ICE",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "51253": {
+      "symbol": "IFF",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "51434": {
+      "symbol": "IP",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "896878": {
+      "symbol": "INTU",
+      "added": 5,
+      "through": "2026-10-31"
+    },
+    "1035267": {
+      "symbol": "ISRG",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "914208": {
+      "symbol": "IVZ",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "1687229": {
+      "symbol": "INVH",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "1478242": {
+      "symbol": "IQV",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "1020569": {
+      "symbol": "IRM",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "728535": {
+      "symbol": "JBHT",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "91419": {
+      "symbol": "SJM",
+      "added": 2,
+      "through": "2026-10-31"
+    },
+    "898293": {
+      "symbol": "JBL",
+      "added": 5,
+      "through": "2026-11-30"
+    },
+    "779152": {
+      "symbol": "JKHY",
+      "added": 5,
+      "through": "2026-09-30"
+    },
+    "52988": {
+      "symbol": "J",
+      "added": 4,
+      "through": "2026-10-02"
+    },
+    "200406": {
+      "symbol": "JNJ",
+      "added": 3,
+      "through": "2026-09-27"
+    },
+    "833444": {
+      "symbol": "JCI",
+      "added": 4,
+      "through": "2026-09-30"
+    },
+    "19617": {
+      "symbol": "JPM",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "1944048": {
+      "symbol": "KVUE",
+      "added": 3,
+      "through": "2026-09-27"
+    },
+    "1418135": {
+      "symbol": "KDP",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "91576": {
+      "symbol": "KEY",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "1601046": {
+      "symbol": "KEYS",
+      "added": 4,
+      "through": "2026-10-31"
+    },
+    "55785": {
+      "symbol": "KMB",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "879101": {
+      "symbol": "KIM",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "1506307": {
+      "symbol": "KMI",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "1404912": {
+      "symbol": "KKR",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "319201": {
+      "symbol": "KLAC",
+      "added": 5,
+      "through": "2026-09-30"
+    },
+    "1637459": {
+      "symbol": "KHC",
+      "added": 3,
+      "through": "2026-09-26"
+    },
+    "56873": {
+      "symbol": "KR",
+      "added": 3,
+      "through": "2026-11-07"
+    },
+    "920148": {
+      "symbol": "LH",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "707549": {
+      "symbol": "LRCX",
+      "added": 1,
+      "through": "2026-09-27"
+    },
+    "1300514": {
+      "symbol": "LVS",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "1336920": {
+      "symbol": "LDOS",
+      "added": 3,
+      "through": "2026-10-02"
+    },
+    "920760": {
+      "symbol": "LEN",
+      "added": 4,
+      "through": "2026-11-30"
+    },
+    "1069202": {
+      "symbol": "LII",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "59478": {
+      "symbol": "LLY",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "1707925": {
+      "symbol": "LIN",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "1335258": {
+      "symbol": "LYV",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "936468": {
+      "symbol": "LMT",
+      "added": 3,
+      "through": "2026-09-27"
+    },
+    "60086": {
+      "symbol": "L",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "60667": {
+      "symbol": "LOW",
+      "added": 3,
+      "through": "2026-10-30"
+    },
+    "1397187": {
+      "symbol": "LULU",
+      "added": 3,
+      "through": "2026-11-01"
+    },
+    "1633978": {
+      "symbol": "LITE",
+      "added": 1,
+      "through": "2026-09-26"
+    },
+    "1489393": {
+      "symbol": "LYB",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "36270": {
+      "symbol": "MTB",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "1510295": {
+      "symbol": "MPC",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "1048286": {
+      "symbol": "MAR",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "62709": {
+      "symbol": "MRSH",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "916076": {
+      "symbol": "MLM",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "1835632": {
+      "symbol": "MRVL",
+      "added": 3,
+      "through": "2026-10-31"
+    },
+    "62996": {
+      "symbol": "MAS",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "1141391": {
+      "symbol": "MA",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "63754": {
+      "symbol": "MKC",
+      "added": 3,
+      "through": "2026-08-31"
+    },
+    "63908": {
+      "symbol": "MCD",
+      "added": 1,
+      "through": "2026-09-30"
+    },
+    "927653": {
+      "symbol": "MCK",
+      "added": 2,
+      "through": "2026-09-30"
+    },
+    "1613103": {
+      "symbol": "MDT",
+      "added": 2,
+      "through": "2026-10-30"
+    },
+    "310158": {
+      "symbol": "MRK",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "1326801": {
+      "symbol": "META",
+      "added": 1,
+      "through": "2026-09-30"
+    },
+    "1099219": {
+      "symbol": "MET",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "1037646": {
+      "symbol": "MTD",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "789570": {
+      "symbol": "MGM",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "827054": {
+      "symbol": "MCHP",
+      "added": 2,
+      "through": "2026-09-30"
+    },
+    "723125": {
+      "symbol": "MU",
+      "added": 5,
+      "through": "2026-12-03"
+    },
+    "789019": {
+      "symbol": "MSFT",
+      "added": 1,
+      "through": "2026-09-30"
+    },
+    "912595": {
+      "symbol": "MAA",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "1682852": {
+      "symbol": "MRNA",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "1103982": {
+      "symbol": "MDLZ",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "1280452": {
+      "symbol": "MPWR",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "865752": {
+      "symbol": "MNST",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "1059556": {
+      "symbol": "MCO",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "895421": {
+      "symbol": "MS",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "1285785": {
+      "symbol": "MOS",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "68505": {
+      "symbol": "MSI",
+      "added": 3,
+      "through": "2026-10-03"
+    },
+    "1408198": {
+      "symbol": "MSCI",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "1120193": {
+      "symbol": "NDAQ",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "1002047": {
+      "symbol": "NTAP",
+      "added": 2,
+      "through": "2026-10-30"
+    },
+    "1065280": {
+      "symbol": "NFLX",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "1164727": {
+      "symbol": "NEM",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "1564708": {
+      "symbol": "NWSA",
+      "added": 5,
+      "through": "2026-09-30"
+    },
+    "753308": {
+      "symbol": "NEE",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "320187": {
+      "symbol": "NKE",
+      "added": 1,
+      "through": "2026-11-30"
+    },
+    "1111711": {
+      "symbol": "NI",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "72331": {
+      "symbol": "NDSN",
+      "added": 4,
+      "through": "2026-10-31"
+    },
+    "702165": {
+      "symbol": "NSC",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "73124": {
+      "symbol": "NTRS",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "1133421": {
+      "symbol": "NOC",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "1513761": {
+      "symbol": "NCLH",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "1013871": {
+      "symbol": "NRG",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "73309": {
+      "symbol": "NUE",
+      "added": 3,
+      "through": "2026-10-03"
+    },
+    "1045810": {
+      "symbol": "NVDA",
+      "added": 1,
+      "through": "2026-10-25"
+    },
+    "906163": {
+      "symbol": "NVR",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "1413447": {
+      "symbol": "NXPI",
+      "added": 3,
+      "through": "2026-09-27"
+    },
+    "898173": {
+      "symbol": "ORLY",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "797468": {
+      "symbol": "OXY",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "878927": {
+      "symbol": "ODFL",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "29989": {
+      "symbol": "OMC",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "1097864": {
+      "symbol": "ON",
+      "added": 3,
+      "through": "2026-10-02"
+    },
+    "1039684": {
+      "symbol": "OKE",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "1341439": {
+      "symbol": "ORCL",
+      "added": 2,
+      "through": "2026-11-30"
+    },
+    "1781335": {
+      "symbol": "OTIS",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "75362": {
+      "symbol": "PCAR",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "75677": {
+      "symbol": "PKG",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "1321655": {
+      "symbol": "PLTR",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "1327567": {
+      "symbol": "PANW",
+      "added": 5,
+      "through": "2026-10-31"
+    },
+    "76334": {
+      "symbol": "PH",
+      "added": 5,
+      "through": "2026-09-30"
+    },
+    "723531": {
+      "symbol": "PAYX",
+      "added": 2,
+      "through": "2026-11-30"
+    },
+    "1633917": {
+      "symbol": "PYPL",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "77360": {
+      "symbol": "PNR",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "77476": {
+      "symbol": "PEP",
+      "added": 3,
+      "through": "2026-09-05"
+    },
+    "78003": {
+      "symbol": "PFE",
+      "added": 3,
+      "through": "2026-09-27"
+    },
+    "1004980": {
+      "symbol": "PCG",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "1413329": {
+      "symbol": "PM",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "1534701": {
+      "symbol": "PSX",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "764622": {
+      "symbol": "PNW",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "713676": {
+      "symbol": "PNC",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "79879": {
+      "symbol": "PPG",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "922224": {
+      "symbol": "PPL",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "1126328": {
+      "symbol": "PFG",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "80424": {
+      "symbol": "PG",
+      "added": 5,
+      "through": "2026-09-30"
+    },
+    "80661": {
+      "symbol": "PGR",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "1045609": {
+      "symbol": "PLD",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "1137774": {
+      "symbol": "PRU",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "857005": {
+      "symbol": "PTC",
+      "added": 4,
+      "through": "2026-09-30"
+    },
+    "788784": {
+      "symbol": "PEG",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "1393311": {
+      "symbol": "PSA",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "822416": {
+      "symbol": "PHM",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "2058873": {
+      "symbol": "Q",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "804328": {
+      "symbol": "QCOM",
+      "added": 4,
+      "through": "2026-09-27"
+    },
+    "1050915": {
+      "symbol": "PWR",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "1022079": {
+      "symbol": "DGX",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "1037038": {
+      "symbol": "RL",
+      "added": 2,
+      "through": "2026-09-26"
+    },
+    "720005": {
+      "symbol": "RJF",
+      "added": 4,
+      "through": "2026-09-30"
+    },
+    "726728": {
+      "symbol": "O",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "1713445": {
+      "symbol": "RDDT",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "910606": {
+      "symbol": "REG",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "872589": {
+      "symbol": "REGN",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "1060391": {
+      "symbol": "RSG",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "943819": {
+      "symbol": "RMD",
+      "added": 5,
+      "through": "2026-09-30"
+    },
+    "31791": {
+      "symbol": "RVTY",
+      "added": 3,
+      "through": "2026-10-04"
+    },
+    "1783879": {
+      "symbol": "HOOD",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "1024478": {
+      "symbol": "ROK",
+      "added": 4,
+      "through": "2026-09-30"
+    },
+    "84839": {
+      "symbol": "ROL",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "882835": {
+      "symbol": "ROP",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "745732": {
+      "symbol": "ROST",
+      "added": 3,
+      "through": "2026-10-31"
+    },
+    "884887": {
+      "symbol": "RCL",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "101829": {
+      "symbol": "RTX",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "64040": {
+      "symbol": "SPGI",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "1108524": {
+      "symbol": "CRM",
+      "added": 3,
+      "through": "2026-10-31"
+    },
+    "1034054": {
+      "symbol": "SBAC",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "87347": {
+      "symbol": "SLB",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "1032208": {
+      "symbol": "SRE",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "1373715": {
+      "symbol": "NOW",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "89800": {
+      "symbol": "SHW",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "1063761": {
+      "symbol": "SPG",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "4127": {
+      "symbol": "SWKS",
+      "added": 4,
+      "through": "2026-10-02"
+    },
+    "2005951": {
+      "symbol": "SW",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "91440": {
+      "symbol": "SNA",
+      "added": 3,
+      "through": "2026-10-03"
+    },
+    "1964738": {
+      "symbol": "SOLV",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "92122": {
+      "symbol": "SO",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "92380": {
+      "symbol": "LUV",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "1181412": {
+      "symbol": "SPCX",
+      "added": 1,
+      "through": "2026-09-30"
+    },
+    "93556": {
+      "symbol": "SWK",
+      "added": 3,
+      "through": "2026-10-03"
+    },
+    "829224": {
+      "symbol": "SBUX",
+      "added": 4,
+      "through": "2026-09-27"
+    },
+    "93751": {
+      "symbol": "STT",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "1022671": {
+      "symbol": "STLD",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "1757898": {
+      "symbol": "STE",
+      "added": 2,
+      "through": "2026-09-30"
+    },
+    "310764": {
+      "symbol": "SYK",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "1375365": {
+      "symbol": "SMCI",
+      "added": 5,
+      "through": "2026-09-30"
+    },
+    "883241": {
+      "symbol": "SNPS",
+      "added": 4,
+      "through": "2026-10-31"
+    },
+    "96021": {
+      "symbol": "SYY",
+      "added": 1,
+      "through": "2026-09-26"
+    },
+    "1283699": {
+      "symbol": "TMUS",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "1113169": {
+      "symbol": "TROW",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "1046179": {
+      "symbol": "TSM",
+      "added": 1,
+      "through": "2026-09-30"
+    },
+    "946581": {
+      "symbol": "TTWO",
+      "added": 2,
+      "through": "2026-09-30"
+    },
+    "1116132": {
+      "symbol": "TPR",
+      "added": 1,
+      "through": "2026-09-26"
+    },
+    "1389170": {
+      "symbol": "TRGP",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "27419": {
+      "symbol": "TGT",
+      "added": 3,
+      "through": "2026-10-31"
+    },
+    "1385157": {
+      "symbol": "TEL",
+      "added": 4,
+      "through": "2026-09-25"
+    },
+    "1094285": {
+      "symbol": "TDY",
+      "added": 3,
+      "through": "2026-09-27"
+    },
+    "97210": {
+      "symbol": "TER",
+      "added": 3,
+      "through": "2026-09-27"
+    },
+    "1318605": {
+      "symbol": "TSLA",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "97476": {
+      "symbol": "TXN",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "1811074": {
+      "symbol": "TPL",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "217346": {
+      "symbol": "TXT",
+      "added": 3,
+      "through": "2026-10-03"
+    },
+    "97745": {
+      "symbol": "TMO",
+      "added": 3,
+      "through": "2026-09-26"
+    },
+    "109198": {
+      "symbol": "TJX",
+      "added": 3,
+      "through": "2026-10-31"
+    },
+    "1973266": {
+      "symbol": "TKO",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "916365": {
+      "symbol": "TSCO",
+      "added": 3,
+      "through": "2026-09-26"
+    },
+    "1466258": {
+      "symbol": "TT",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "1260221": {
+      "symbol": "TDG",
+      "added": 4,
+      "through": "2026-09-30"
+    },
+    "86312": {
+      "symbol": "TRV",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "864749": {
+      "symbol": "TRMB",
+      "added": 3,
+      "through": "2026-10-02"
+    },
+    "1447669": {
+      "symbol": "TWLO",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "860731": {
+      "symbol": "TYL",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "100493": {
+      "symbol": "TSN",
+      "added": 4,
+      "through": "2026-10-03"
+    },
+    "36104": {
+      "symbol": "USB",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "1543151": {
+      "symbol": "UBER",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "74208": {
+      "symbol": "UDR",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "1403568": {
+      "symbol": "ULTA",
+      "added": 3,
+      "through": "2026-10-31"
+    },
+    "100885": {
+      "symbol": "UNP",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "100517": {
+      "symbol": "UAL",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "1090727": {
+      "symbol": "UPS",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "1067701": {
+      "symbol": "URI",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "731766": {
+      "symbol": "UNH",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "352915": {
+      "symbol": "UHS",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "1035002": {
+      "symbol": "VLO",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "1393052": {
+      "symbol": "VEEV",
+      "added": 3,
+      "through": "2026-10-31"
+    },
+    "740260": {
+      "symbol": "VTR",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "1967680": {
+      "symbol": "VLTO",
+      "added": 3,
+      "through": "2026-10-02"
+    },
+    "1014473": {
+      "symbol": "VRSN",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "1442145": {
+      "symbol": "VRSK",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "732712": {
+      "symbol": "VZ",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "875320": {
+      "symbol": "VRTX",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "1674101": {
+      "symbol": "VRT",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "1792044": {
+      "symbol": "VTRS",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "1705696": {
+      "symbol": "VICI",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "1403161": {
+      "symbol": "V",
+      "added": 4,
+      "through": "2026-09-30"
+    },
+    "1692819": {
+      "symbol": "VST",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "1396009": {
+      "symbol": "VMC",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "11544": {
+      "symbol": "WRB",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "277135": {
+      "symbol": "GWW",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "943452": {
+      "symbol": "WAB",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "104169": {
+      "symbol": "WMT",
+      "added": 3,
+      "through": "2026-10-31"
+    },
+    "1744489": {
+      "symbol": "DIS",
+      "added": 4,
+      "through": "2026-10-03"
+    },
+    "823768": {
+      "symbol": "WM",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "1000697": {
+      "symbol": "WAT",
+      "added": 3,
+      "through": "2026-10-03"
+    },
+    "783325": {
+      "symbol": "WEC",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "72971": {
+      "symbol": "WFC",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "766704": {
+      "symbol": "WELL",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "105770": {
+      "symbol": "WST",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "106535": {
+      "symbol": "WY",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "107263": {
+      "symbol": "WMB",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "719955": {
+      "symbol": "WSM",
+      "added": 3,
+      "through": "2026-11-01"
+    },
+    "1140536": {
+      "symbol": "WTW",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "1327811": {
+      "symbol": "WDAY",
+      "added": 3,
+      "through": "2026-10-31"
+    },
+    "1174922": {
+      "symbol": "WYNN",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "1524472": {
+      "symbol": "XYL",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "1041061": {
+      "symbol": "YUM",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "877212": {
+      "symbol": "ZBRA",
+      "added": 3,
+      "through": "2026-10-03"
+    },
+    "1136869": {
+      "symbol": "ZBH",
+      "added": 3,
+      "through": "2026-09-30"
+    },
+    "1555280": {
+      "symbol": "ZTS",
+      "added": 3,
+      "through": "2026-09-30"
+    }
+  }
+}

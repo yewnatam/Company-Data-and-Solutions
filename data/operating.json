@@ -1,0 +1,523 @@
+[
+  {
+    "issuer": 1045810,
+    "end": "2026-10-25",
+    "period": "Q3",
+    "announcement": "2026-11-17",
+    "release": "https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2027",
+    "markets": {
+      "Data Center": "$107.6B",
+      "Data Center growth": "+110% YoY",
+      "Share of revenue": "92.9%"
+    },
+    "reading": "Data Center generated nearly 93 cents of each revenue dollar. A slowdown there would outweigh similar growth in the rest of the business."
+  },
+  {
+    "issuer": 320187,
+    "end": "2026-11-30",
+    "period": "Q2",
+    "announcement": "2026-12-17",
+    "release": "https://investors.nike.com/sec-filings/all-sec-filings/content/0000320187-26-000222/q2fy27exhibit991er.htm",
+    "markets": {
+      "Greater China wholesale": "$466M vs $767M",
+      "Greater China Direct": "$548M vs $656M",
+      "Greater China revenue": "$1.014B vs $1.423B"
+    },
+    "reading": "Wholesale accounted for $301M of the $409M decline in Greater China, about 74%. Sales to retailers alone cannot establish whether shoppers bought fewer shoes.",
+    "start": "2026-09-01",
+    "prior": [
+      "2025-09-01",
+      "2025-11-30"
+    ],
+    "fy": 2027,
+    "currency": "USD",
+    "date": "2026-12-17",
+    "kind": "Results",
+    "url": "https://investors.nike.com/sec-filings/all-sec-filings/content/0000320187-26-000222/q2fy27exhibit991er.htm",
+    "facts": {
+      "revenue": [
+        "Reported revenue",
+        11023000000,
+        12427000000
+      ],
+      "income": [
+        "Reported income",
+        543000000,
+        792000000
+      ],
+      "operating": [
+        "Reported operating",
+        820000000,
+        1006000000
+      ],
+      "gross": [
+        "Reported gross",
+        4499000000,
+        5045000000
+      ],
+      "eps": [
+        "Reported eps",
+        0.37,
+        0.53
+      ]
+    }
+  },
+  {
+    "issuer": 63908,
+    "end": "2026-09-30",
+    "period": "Q3",
+    "announcement": "2026-11-04",
+    "release": "https://corporate.mcdonalds.com/content/dam/sites/corp/nfl/pdf/MCD%20Q326%20-%20Exhibit%2099.1.pdf",
+    "markets": {
+      "U.S. comparable sales": "−0.2%",
+      "Global comparable sales": "+1.5%",
+      "International operated": "+1.4%",
+      "International licensed": "+4.2%"
+    },
+    "reading": "U.S. guest counts declined. A higher average check offset most of the lost visits, leaving U.S. comparable sales 1.7 percentage points behind the global result."
+  },
+  {
+    "issuer": 320193,
+    "end": "2026-09-26",
+    "period": "Q4",
+    "announcement": "2026-11-02",
+    "release": "https://www.apple.com/newsroom/2026/11/apple-reports-fourth-quarter-results/",
+    "markets": {
+      "iPhone": "$57.58B vs $49.03B",
+      "Services": "$31.57B vs $28.75B",
+      "Services gross profit": "$23.98B"
+    },
+    "reading": "iPhone supplied $8.56B of the $12.01B increase in quarterly sales. Services added $2.82B, a second source of growth beyond the handset cycle.",
+    "start": "2026-06-28",
+    "prior": [
+      "2025-06-29",
+      "2025-09-27"
+    ],
+    "fy": 2026,
+    "currency": "USD",
+    "date": "2026-11-02",
+    "kind": "Results",
+    "url": "https://www.apple.com/newsroom/pdfs/fy2026q4/FY26_Q4_Consolidated_Financial_Statements.pdf",
+    "facts": {
+      "revenue": [
+        "Reported revenue",
+        114477000000,
+        102466000000
+      ],
+      "income": [
+        "Reported income",
+        30711000000,
+        27466000000
+      ],
+      "operating": [
+        "Reported operating",
+        35631000000,
+        32427000000
+      ],
+      "gross": [
+        "Reported gross",
+        54820000000,
+        48341000000
+      ],
+      "eps": [
+        "Reported eps",
+        2.1,
+        1.85
+      ]
+    }
+  },
+  {
+    "issuer": 1018724,
+    "end": "2026-09-30",
+    "period": "Q3",
+    "announcement": "2026-10-29",
+    "release": "https://ir.aboutamazon.com/news-release/news-release-details/2026/Amazon-com-Announces-Third-Quarter-Results/",
+    "markets": {
+      "AWS sales": "$46.0B",
+      "AWS operating income": "$17.8B vs $11.4B",
+      "North America sales growth": "+6%"
+    },
+    "reading": "AWS generated approximately 23% of revenue and 63% of operating income. A small change in cloud margins can materially affect group earnings."
+  },
+  {
+    "issuer": 1652044,
+    "end": "2026-09-30",
+    "period": "Q3",
+    "announcement": "2026-10-28",
+    "release": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000080/googexhibit991q32026.htm",
+    "markets": {
+      "Cloud revenue": "$30.71B vs $15.16B",
+      "Cloud growth": "+103%",
+      "Search growth": "+12%"
+    },
+    "reading": "Cloud added $15.55B, roughly 62% of the company’s revenue increase. The next question is how much profit each additional unit of capacity earns."
+  },
+  {
+    "issuer": 789019,
+    "end": "2026-09-30",
+    "period": "Q1",
+    "announcement": "2026-10-28",
+    "release": "https://www.microsoft.com/en-us/Investor/earnings/FY-2027-Q1/press-release-webcast",
+    "markets": {
+      "Microsoft Cloud revenue": "$63.9B",
+      "Cloud growth": "+30%",
+      "Azure growth": "+48%"
+    },
+    "reading": "Azure grew 18 points faster than Microsoft Cloud as a whole. Azure is part of the cloud total, so adding the two would double count business."
+  },
+  {
+    "issuer": 1046179,
+    "end": "2026-09-30",
+    "period": "Q3",
+    "announcement": "2026-10-15",
+    "release": "https://investor.tsmc.com/english/encrypt/files/encrypt_file/reports/2026-10/526b65af7305df2dde6b9ece6812b1fdf1e49f9b/3Q26%20EarningsRelease.pdf",
+    "markets": {
+      "Advanced wafer revenue": "79% of wafer sales",
+      "2 nm share": "8%",
+      "3 nm share": "33%",
+      "Gross margin": "66.4%"
+    },
+    "reading": "Three-nanometer technology still contributed over four times the wafer sales share of two-nanometer technology. Expansion should account for demand for both processes.",
+    "start": "2026-07-01",
+    "prior": [
+      "2025-07-01",
+      "2025-09-30"
+    ],
+    "fy": 2026,
+    "currency": "TWD",
+    "date": "2026-10-15",
+    "kind": "Results",
+    "url": "https://investor.tsmc.com/english/encrypt/files/encrypt_file/reports/2026-10/526b65af7305df2dde6b9ece6812b1fdf1e49f9b/3Q26%20EarningsRelease.pdf",
+    "facts": {
+      "revenue": [
+        "Reported revenue",
+        1494240000000,
+        989920000000
+      ],
+      "income": [
+        "Reported income",
+        763060000000,
+        452300000000
+      ],
+      "eps": [
+        "Reported eps",
+        29.43,
+        17.44
+      ]
+    },
+    "earlier": "https://investor.tsmc.com/english/encrypt/files/encrypt_file/reports/2025-10/ff1cf977182dad2178b6d158e61d375ac98ff517/3Q25EarningsRelease.pdf#page=1"
+  },
+  {
+    "issuer": 1181412,
+    "end": "2026-09-30",
+    "period": "Q3",
+    "announcement": "2026-10-20",
+    "release": "https://www.sec.gov/Archives/edgar/data/1181412/000162828026066482/spaceexplorationtechnologi.htm",
+    "markets": {
+      "Connectivity operating profit": "$2.367B",
+      "SI operating profit": "$431M",
+      "Space operating loss": "$7M"
+    },
+    "reading": "Connectivity supplied roughly 85% of operating profit. Super Intelligence turned a $1.72B loss a year earlier into a $431M profit, changing the mix of earnings."
+  },
+  {
+    "issuer": 1326801,
+    "end": "2026-09-30",
+    "period": "Q3",
+    "announcement": "2026-10-21",
+    "release": "https://investor.atmeta.com/investor-news/press-release-details/2026/Meta-Reports-Third-Quarter-2026-Results/",
+    "markets": {
+      "Ad impressions": "+10%",
+      "Average ad price": "+14%",
+      "Total costs and expenses": "+68%"
+    },
+    "reading": "Price and impressions both lifted advertising activity. Costs grew much faster than revenue, leaving less operating profit even as the top line expanded."
+  },
+  {
+    "issuer": 796343,
+    "start": "2026-08-29",
+    "end": "2026-11-27",
+    "prior": [
+      "2025-08-30",
+      "2025-11-28"
+    ],
+    "period": "Q4",
+    "fy": 2026,
+    "date": "2026-12-09",
+    "announcement": "2026-12-09",
+    "kind": "Results",
+    "currency": "USD",
+    "facts": {
+      "revenue": [
+        "Reported revenue",
+        6866000000,
+        6194000000
+      ],
+      "income": [
+        "Reported income",
+        1865000000,
+        1856000000
+      ],
+      "operating": [
+        "Reported operating",
+        2418000000,
+        2261000000
+      ],
+      "eps": [
+        "Reported eps",
+        4.8,
+        4.45
+      ]
+    },
+    "url": "https://www.sec.gov/Archives/edgar/data/796343/000079634326000177/adbeex991q426.htm",
+    "release": "https://www.sec.gov/Archives/edgar/data/796343/000079634326000177/adbeex991q426.htm"
+  },
+  {
+    "issuer": 815097,
+    "start": "2026-09-01",
+    "end": "2026-11-30",
+    "prior": [
+      "2025-09-01",
+      "2025-11-30"
+    ],
+    "period": "Q4",
+    "fy": 2026,
+    "date": "2026-12-18",
+    "announcement": "2026-12-18",
+    "kind": "Results",
+    "currency": "USD",
+    "facts": {
+      "revenue": [
+        "Reported revenue",
+        6463000000,
+        6330000000
+      ],
+      "income": [
+        "Reported income",
+        257000000,
+        422000000
+      ],
+      "operating": [
+        "Reported operating",
+        498000000,
+        735000000
+      ],
+      "eps": [
+        "Reported eps",
+        0.19,
+        0.31
+      ]
+    },
+    "url": "https://www.sec.gov/Archives/edgar/data/815097/000081509726000121/a20264qearningsrelease8-k.htm",
+    "release": "https://www.sec.gov/Archives/edgar/data/815097/000081509726000121/a20264qearningsrelease8-k.htm"
+  },
+  {
+    "issuer": 723254,
+    "start": "2026-09-01",
+    "end": "2026-11-30",
+    "prior": [
+      "2025-09-01",
+      "2025-11-30"
+    ],
+    "period": "Q2",
+    "fy": 2027,
+    "date": "2026-12-17",
+    "announcement": "2026-12-17",
+    "kind": "Results",
+    "currency": "USD",
+    "facts": {
+      "revenue": [
+        "Reported revenue",
+        3066067000,
+        2799992000
+      ],
+      "income": [
+        "Reported income",
+        549476000,
+        495343000
+      ],
+      "operating": [
+        "Reported operating",
+        715157000,
+        655714000
+      ],
+      "eps": [
+        "Reported eps",
+        1.36,
+        1.21
+      ]
+    },
+    "url": "https://www.sec.gov/Archives/edgar/data/723254/000072325426000052/ex992026-11x30.htm",
+    "release": "https://www.sec.gov/Archives/edgar/data/723254/000072325426000052/ex992026-11x30.htm"
+  },
+  {
+    "issuer": 1013237,
+    "start": "2026-09-01",
+    "end": "2026-11-30",
+    "prior": [
+      "2025-09-01",
+      "2025-11-30"
+    ],
+    "period": "Q1",
+    "fy": 2027,
+    "date": "2026-12-17",
+    "announcement": "2026-12-17",
+    "kind": "Results",
+    "currency": "USD",
+    "facts": {
+      "revenue": [
+        "Reported revenue",
+        643756000,
+        607621000
+      ],
+      "income": [
+        "Reported income",
+        168848000,
+        152580000
+      ],
+      "operating": [
+        "Reported operating",
+        220666000,
+        192071000
+      ],
+      "eps": [
+        "Reported eps",
+        4.76,
+        4.06
+      ]
+    },
+    "url": "https://www.sec.gov/Archives/edgar/data/1013237/000162828026079909/fdsq12027earningsrelease.htm",
+    "release": "https://www.sec.gov/Archives/edgar/data/1013237/000162828026079909/fdsq12027earningsrelease.htm"
+  },
+  {
+    "issuer": 898293,
+    "start": "2026-09-01",
+    "end": "2026-11-30",
+    "prior": [
+      "2025-09-01",
+      "2025-11-30"
+    ],
+    "period": "Q1",
+    "fy": 2027,
+    "date": "2026-12-16",
+    "announcement": "2026-12-16",
+    "kind": "Preliminary results",
+    "currency": "USD",
+    "facts": {
+      "revenue": [
+        "Reported revenue",
+        12546000000,
+        8305000000
+      ],
+      "income": [
+        "Reported income",
+        405000000,
+        146000000
+      ],
+      "operating": [
+        "Reported operating",
+        598000000,
+        283000000
+      ],
+      "eps": [
+        "Reported eps",
+        3.88,
+        1.35
+      ]
+    },
+    "url": "https://www.sec.gov/Archives/edgar/data/898293/000162828026079456/jbl-20261216ex991.htm",
+    "release": "https://www.sec.gov/Archives/edgar/data/898293/000162828026079456/jbl-20261216ex991.htm"
+  },
+  {
+    "issuer": 920760,
+    "start": "2026-09-01",
+    "end": "2026-11-30",
+    "prior": [
+      "2025-09-01",
+      "2025-11-30"
+    ],
+    "period": "Q4",
+    "fy": 2026,
+    "date": "2026-12-16",
+    "announcement": "2026-12-16",
+    "kind": "Results",
+    "currency": "USD",
+    "facts": {
+      "revenue": [
+        "Reported revenue",
+        7646146000,
+        9367609000
+      ],
+      "income": [
+        "Reported income",
+        13953000,
+        490237000
+      ]
+    },
+    "url": "https://www.sec.gov/Archives/edgar/data/920760/000162828026079770/ex991-20261130x8kq4.htm",
+    "release": "https://www.sec.gov/Archives/edgar/data/920760/000162828026079770/ex991-20261130x8kq4.htm"
+  },
+  {
+    "issuer": 72741,
+    "start": "2026-07-01",
+    "end": "2026-09-30",
+    "prior": [
+      "2025-07-01",
+      "2025-09-30"
+    ],
+    "period": "Q3",
+    "fy": 2026,
+    "date": "2026-11-06",
+    "announcement": "2026-11-04",
+    "kind": "Results",
+    "currency": "USD",
+    "facts": {
+      "revenue": [
+        "Reported revenue",
+        2978890000,
+        3220625000
+      ],
+      "income": [
+        "Reported income",
+        346014000,
+        367549000
+      ],
+      "operating": [
+        "Reported operating",
+        629737000,
+        688682000
+      ]
+    },
+    "url": "https://www.sec.gov/Archives/edgar/data/72741/000162828026071541/es-20260930.htm",
+    "release": "https://www.sec.gov/Archives/edgar/data/72741/000110465926122703/tm2628949d1_ex99-1.htm"
+  },
+  {
+    "issuer": 21076,
+    "start": "2025-07-01",
+    "end": "2026-06-30",
+    "prior": [
+      "2024-07-01",
+      "2025-06-30"
+    ],
+    "period": "FY",
+    "fy": 2026,
+    "date": "2026-08-03",
+    "announcement": "2026-08-03",
+    "kind": "Results",
+    "currency": "USD",
+    "facts": {
+      "revenue": [
+        "Reported revenue",
+        6720000000,
+        7104000000
+      ],
+      "income": [
+        "ProfitLoss",
+        601000000,
+        824000000
+      ]
+    },
+    "url": "https://investors.thecloroxcompany.com/news/news-details/2026/Clorox-Reports-Q4-and-FY26-Results-Provides-FY27-Outlook/default.aspx",
+    "release": "https://investors.thecloroxcompany.com/news/news-details/2026/Clorox-Reports-Q4-and-FY26-Results-Provides-FY27-Outlook/default.aspx"
+  }
+]
