@@ -105,6 +105,33 @@ function editionProfile(company,r) {
     marketExplainTitle:r.markets?'Operating drivers':title,marketExplainText:r.reading||text};
 }
 
-function editionInsights({r, money, value, prior}) {
-  return [[fiscal(r), money(value('revenue'))+' in revenue compared with '+money(prior('revenue'))+'.']];
+function editionInsights({r,company,keys,label,money,value,prior,growth,ratio,base,movement}) {
+  const findings=[];
+  const sequential=r.basis==='sequential';
+  const interval=sequential?'quarter over quarter':'year over year';
+  const earlier=sequential?'the prior quarter':'the same quarter last year';
+  const delta=k=>value(k)-prior(k);
+  const sales=delta('revenue'), profit=delta('income');
+  if (r.reading) findings.push([Object.keys(r.markets)[0],r.reading]);
+  const direction = (a,b) => a>b?'rose':a<b?'fell':'held steady';
+  const performance = sales>0 && profit<0 ? 'Sales rose while earnings fell' :
+    sales<0 && profit>0 ? 'Earnings held up as sales fell' :
+    prior('income')<0 && value('income')>0 ? 'Back in profit' :
+    value('income')<0 ? 'A loss for the period' :
+    movement>0 ? 'More earnings per dollar of sales' : movement<0?'Earnings took a smaller share of sales':'A stable income ratio';
+  findings.push([performance,`${company.n} ${r.nineMonths?'had an estimated':'reported'} ${money(value('revenue'))} in ${label('revenue').toLowerCase()} (${growth('revenue')} ${interval}). ${label('income')} ${direction(value('income'),prior('income'))} from ${money(prior('income'))} to ${money(value('income'))}.`]);
+  findings.push(['How much reached earnings?',`Income represented ${ratio.toFixed(2)}% of the selected revenue measure, compared with ${base.toFixed(2)}% in ${earlier} (${signed(movement,' percentage points')}).`]);
+  if (r.context) findings.push(['What affected earnings?',r.context]);
+  if (r.facts.operating) {
+    const now = 100*value('operating')/value('revenue'), before = 100*prior('operating')/prior('revenue');
+    findings.push(['Operating performance',`Operating income moved from ${money(prior('operating'))} to ${money(value('operating'))}. Relative to revenue, that is a ${signed(now-before,' point')} shift.`]);
+    if (Math.sign(delta('operating'))!==Math.sign(profit)) findings.push(['Why the two profit measures differ',`Operating income and bottom-line earnings moved in different directions. Check taxes, interest and other nonoperating items before attributing that gap to operations.`]);
+  }
+  for (const k of ['gross','netInterest','fees','marketing','rd','provision','interest']) {
+    if (!r.facts[k]) continue;
+    const points=100*(value(k)/value('revenue')-prior(k)/prior('revenue'));
+    findings.push([label(k),`${money(value(k))} compared with ${money(prior(k))} in ${earlier}. As a share of reported revenue, the change was ${signed(points,' percentage points')}.`]);
+  }
+  if (r.facts.eps) findings.push(['Per-share result',`Diluted earnings ${direction(value('eps'),prior('eps'))} from ${money(prior('eps'),true)} to ${money(value('eps'),true)} per share. Changes in share count can also affect this comparison.`]);
+  return findings.slice(0,6);
 }
