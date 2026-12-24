@@ -7,7 +7,9 @@ from datetime import date
 from urllib.parse import urlsplit
 
 from .etl import TAGS, distance
+from .periods import archive, issuer, load_history
 from .sec import filing
+from .quarters import visible_quarters, next_day
 
 
 def key(r):
@@ -28,7 +30,7 @@ def validate(r, asof):
             raise ValueError("Period duration differs")
     if r.get('basis') == 'sequential':
         if (cik not in (1048911,2082247) or fp!='Q2' or end!='2026-06-30'
-                or distance(r["start"],prior_end)!=1 or prior_start!='2026-01-01'):
+                or next_day(prior_end)!=r['start'] or prior_start!='2026-01-01'):
             raise ValueError("Unexpected sequential comparison")
     elif 'basis' in r or not 350 <= distance(end, prior_end) <= 380:
         raise ValueError("Prior year mismatch")
@@ -89,3 +91,22 @@ def save(root, editions):
         index[name] = hashlib.sha256(raw).hexdigest()
         (folder/name).write_bytes(raw)
     (folder/'index.json').write_text(json.dumps(index,sort_keys=True,indent=2)+'\n')
+
+
+def attach(db, root, payload):
+    records = read(root)
+    histories = load_history(db,root,records.values())
+    starts = json.loads((root/'data/quarter-starts.json').read_text())
+    for company in payload['companies']:
+        cik = issuer(company)
+        end, label = archive(company,payload['curated'])
+        if company.get('profile'):
+            company['archiveLabel'] = label
+        company['editions'] = visible_quarters(histories.pop(str(cik), []),
+            starts[str(cik)], end if company.get('profile') else None)
+    payload['coverage']['visible_quarters'] = sum(len(c['editions']) + int('archiveLabel' in c)
+                                                  for c in payload['companies'])
+    if histories:
+        raise ValueError("Unknown issuer in history")
+    payload['coverage']['new_editions'] = len(records)
+    payload['coverage']['companies_updated'] = len({k[0] for k in records})
