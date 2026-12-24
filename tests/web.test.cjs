@@ -6,7 +6,7 @@ const test = require('node:test');
 const {execFileSync} = require('node:child_process');
 
 const root = path.resolve(__dirname, '..');
-execFileSync(process.env.PYTHON || 'python3', ['-m', 'cds', 'build'], {cwd: root});
+if (process.env.CDS_PREBUILT !== '1') execFileSync(process.env.PYTHON || 'python3', ['-m', 'cds', 'build'], {cwd: root});
 const snapshot = JSON.parse(fs.readFileSync(path.join(root, 'dist/catalog.json'), 'utf8'));
 const template = fs.readFileSync(path.join(root, 'web/index.html'), 'utf8');
 const scripts = ['search.js','charts.js','analysis.js','profiles.js','compare.js','explore.js','app.js'].map(name => fs.readFileSync(path.join(root,'web',name),'utf8')).join('\n');
