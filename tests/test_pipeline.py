@@ -146,6 +146,10 @@ class BuildTests(unittest.TestCase):
         path=build(self.root); first=path.read_bytes()
         build(self.root)
         self.assertEqual(first,path.read_bytes())
+        catalog = json.loads((path.parent / "catalog.json").read_text())
+        for company in catalog["companies"]:
+            if company["p"]:  # Database aliases must be stable across PostgreSQL locales.
+                self.assertEqual(company["a"], sorted(company["a"]), company["n"])
         info=json.loads((path.parent/'buildinfo.json').read_text())
         self.assertEqual(info['project'],'Company Data and Solutions')
         self.assertEqual(info['site_sha256'],hashlib.sha256(first).hexdigest())

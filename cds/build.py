@@ -72,7 +72,8 @@ def export_database(db, counts):
                                      fact["current_accession"], fact["prior_accession"],
                                      fact["change_percent"], fact["absolute_change"]]
         ratios = [row[0] for row in db.execute("SELECT income_to_revenue_percent FROM reported_income_ratios WHERE cik = %s ORDER BY position", (cik,))]
-        aliases = [row[0] for row in db.execute("SELECT alias FROM aliases WHERE cik = %s ORDER BY alias", (cik,))]
+        # Locale-sensitive ordering can change the bytes of the packaged search index.
+        aliases = sorted(row[0] for row in db.execute("SELECT alias FROM aliases WHERE cik = %s", (cik,)))
         entry = {"id": cik, "n": company["name"], "s": company["sector"], "i": company["industry"],
                  "t": json.loads(company["tickers"]), "a": aliases, "p": periods, "m": facts, "r": ratios}
         labels = {row["metric"]: row["label"] for row in db.execute(
