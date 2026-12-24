@@ -8,6 +8,7 @@ const {execFileSync} = require('node:child_process');
 const root = path.resolve(__dirname, '..');
 if (process.env.CDS_PREBUILT !== '1') execFileSync(process.env.PYTHON || 'python3', ['-m', 'cds', 'build'], {cwd: root});
 const fullSnapshot = JSON.parse(fs.readFileSync(path.join(root, 'dist/catalog.json'), 'utf8'));
+// Run the original regression suite on the archived editions, independent of new releases.
 const snapshot = {...fullSnapshot,companies:fullSnapshot.companies.map(c=>({...c,editions:[]}))};
 const template = fs.readFileSync(path.join(root, 'web/index.html'), 'utf8');
 const scripts = ['search.js','charts.js','analysis.js','profiles.js','history.js','strategy.js','compare.js','explore.js','app.js'].map(name => fs.readFileSync(path.join(root,'web',name),'utf8')).join('\n');
@@ -516,4 +517,152 @@ test('invalid or duplicate third companies keep existing results and identify th
   elements.get('comparisonSearchForm').dispatch('submit',{preventDefault(){}});
   assert.equal(api.explorer.selected.length,0);
   assert.equal(elements.get('comparisonThird').attributes['aria-invalid'],'true');
+});
+
+test('all selectable quarters keep the six tabs, evidence and recommendations in sync',()=>{
+  const {elements,api,tabs}=createApp(fullSnapshot);
+  const select=elements.get('earningsPicker');
+  let changed=0;
+  for(const c of api.companies){
+    api.renderCompany(c);
+    assert.equal(select.value,'0');
+    assert.ok(!select.hidden,c.n);
+    const count=c.editions.length+Number(!!c.archiveLabel);
+    assert.ok(count>=2,c.n);
+    assert.equal((select.innerHTML.match(/<option /g)||[]).length,count,c.n);
+    assert.equal((select.innerHTML.match(/>Q[1-4] FY/g)||[]).length,count,c.n);
+    let lastInsights,lastAnalysis;
+    assert.match(select.innerHTML,/^<option value="0">[^<]* · Latest report<\/option>/,c.n);
+    assert.equal((select.innerHTML.match(/Latest report/g)||[]).length,1,c.n);
+    assert.doesNotMatch(select.innerHTML,/Latest saved|8-K/,c.n);
+    tabs[4].dispatch('click');
+    for(const [i,r] of c.editions.entries()){
+      select.value=String(i);
+      select.dispatch('change');
+      assert.ok(elements.get('deepanalysis').classList.contains('active'));
+      assert.ok(elements.get('periodMain').textContent.includes(String(r.fy)));
+      assert.ok(elements.get('comparisonPeriod').textContent.startsWith(r.end));
+      assert.ok(elements.get('financialPeriod').textContent.endsWith(r.prior[1]));
+      const insight=elements.get('insightGrid').innerHTML;
+      const analysis=elements.get('deepSummary').textContent+elements.get('deepGrid').innerHTML;
+      const period=r.period+' FY'+r.fy;
+      assert.notEqual(lastInsights,insight,c.n);
+      assert.notEqual(lastAnalysis,analysis,c.n);
+      lastInsights=insight;lastAnalysis=analysis;
+      assert.ok(elements.get('insightsSubtitle').textContent.startsWith(period),c.n);
+      assert.ok(elements.get('deepSubtitle').textContent.startsWith(period),c.n);
+      const value=api.amount(r.facts.revenue[1]).replace('$',r.currency==='TWD'?'NT$':'$');
+      assert.ok(insight.includes(value),c.n);
+      if(!r.reading) assert.ok(analysis.includes(value) && analysis.includes(period),c.n);
+      if(r.nineMonths) assert.ok(elements.get('sourceList').innerHTML.includes(r.nineMonths));
+      if(r.basis==='sequential'){
+        assert.equal(elements.get('priorHeading').textContent,'Prior quarter');
+        assert.doesNotMatch(insight+analysis+elements.get('barChart').innerHTML+elements.get('metrics').innerHTML,/prior year|year over year|last year|YoY/i);
+      } else assert.equal(elements.get('priorHeading').textContent,'Prior year');
+      const table=elements.get('financialTable').innerHTML;
+      assert.ok(table.includes(api.fullAmount(r.facts.revenue[1]).replace('$',r.currency==='TWD'?'NT$':'$')),c.n);
+      const markup=elements.get('deepGrid').innerHTML;
+      assert.equal((markup.split('</ol>')[0].match(/<li>/g)||[]).length,3,c.n);
+      if(!r.reading){
+        const first=markup.match(/<ol class="trialSteps"><li>(.*?)<\/li>/)[1];
+        assert.ok(first.includes(period),c.n);
+        assert.match(first,/[$%]/,c.n);
+        assert.doesNotMatch(first,/starting point|compare revenue and earnings trends/i,c.n);
+      }
+      assert.ok(markup.includes('KPIs to monitor') && markup.includes('Expected business impact'));
+      assert.ok(elements.get('sourceList').innerHTML.includes(htmlText(r.document||r.url)),c.n);
+      if(r.event && !r.release) assert.match(elements.get('sourceList').innerHTML,/SEC 8-K/,c.n);
+      for(const id of ['metrics','health','barChart','financialTable','financialBarChart','marketRows','insightGrid','deepGrid','sourceList']){
+        assert.doesNotMatch(elements.get(id).innerHTML,/undefined|NaN|Infinity/,c.n+' '+id);
+      }
+      changed++;
+    }
+    if(!c.archiveLabel) continue;
+    changed++;
+    select.value=String(c.editions.length);select.dispatch('change');
+    assert.ok(elements.get('deepanalysis').classList.contains('active'));
+    assert.ok(!elements.get('deepGrid').innerHTML.includes('planCard'));
+    if(c.profile) assert.equal(elements.get('deepHeadline').textContent,fullSnapshot.curated[c.profile].deepAnalysis.headline);
+    else assert.ok(elements.get('periodMain').textContent.includes(c.p[0][1]));
+  }
+  assert.equal(changed,fullSnapshot.coverage.visible_quarters);
+});
+
+test('the three quick links open period-specific analysis and accurate dates',()=>{
+  const {elements}=createApp(fullSnapshot);
+  for(const [t,words] of [['NVDA','Data Center'],['NKE','Greater China'],['MCD','U.S.']]){
+    elements.get('open'+t).dispatch('click');
+    assert.ok(elements.get('ticker').textContent.includes(t));
+    const c=fullSnapshot.companies.find(c=>c.t.includes(t));
+    if(c.editions[0].reading) assert.ok(elements.get('deepGrid').innerHTML.includes(words));
+  }
+  elements.get('openNVDA').dispatch('click');
+  assert.match(elements.get('earningsPicker').innerHTML,/Q3 FY2027 · Nov 17, 2026/);
+  assert.match(elements.get('earningsPicker').innerHTML,/Q2 FY2027 · Aug 26, 2026/);
+});
+
+test('quarterly proposal text and operating measures are escaped',()=>{
+  const c=structuredClone(fullSnapshot.companies.find(c=>c.profile==='nike'));
+  const {elements,api}=createApp(fullSnapshot);
+  c.editions[0].reading='<img src=x>';
+  api.renderCompany(c);
+  assert.ok(elements.get('deepGrid').innerHTML.includes('&lt;img'));
+  assert.ok(!elements.get('insightGrid').innerHTML.includes('<img'));
+});
+
+
+test('new quarters prepend without dropping past options',()=>{
+  const {api,elements}=createApp(fullSnapshot);
+  const c=structuredClone(api.companies.find(c=>c.t.includes('NKE')));
+  const picker=elements.get('earningsPicker');
+  api.renderCompany(c);
+  const original=c.editions.length+1;
+  for(let i=1;i<=3;i++){
+    const r={...c.editions[0],fy:2030+i,period:'Q1',end:(2030+i)+'-03-31'};
+    c.editions.unshift(r);
+    api.renderCompany(c);
+    assert.equal((picker.innerHTML.match(/<option /g)||[]).length,original+i);
+    assert.ok(picker.innerHTML.startsWith('<option value="0">Q1 FY'+r.fy));
+    assert.equal((picker.innerHTML.match(/Latest report/g)||[]).length,1);
+    assert.ok(picker.innerHTML.includes(c.archiveLabel));
+  }
+});
+
+test('homepage omits the test edition label',()=>{
+  assert.doesNotMatch(template,/test edition/i);
+});
+
+test('first strategy step uses the selected period and financial evidence',()=>{
+  const {elements,api}=createApp(fullSnapshot);
+  const step=(symbol,end)=>{
+    const c=api.companies.find(row=>row.t.includes(symbol));
+    const i=c.editions.findIndex(r=>r.end===end);
+    assert.ok(i>=0);
+    api.renderCompany(c,i);
+    return elements.get('deepGrid').innerHTML.match(/<ol class="trialSteps"><li>(.*?)<\/li>/)[1];
+  };
+  const apd=step('APD','2026-09-30');
+  assert.match(apd,/17.81% in Q4 FY2026, compared with 0.53% a year earlier/);
+  assert.match(apd,/confirmed orders/);
+  assert.match(step('SBUX','2026-09-27'),/revenue fell by \$427.7M year over year while operating income rose by \$713.6M/);
+  assert.match(step('FDX','2026-06-30'),/5.79% in Q2 FY2026, compared with 4.42% in the preceding quarter/);
+  assert.match(step('NKE','2026-11-30'),/smaller, more frequent replenishment orders/);
+});
+
+test('saved company IDs from the original site remain available on upgrade',()=>{
+  const nike=fullSnapshot.companies.find(c=>c.t.includes('NKE'));
+  const storage=new Map([['cds_saved_companies_v1',JSON.stringify([String(nike.id)])]]);
+  const {api,elements}=createApp(fullSnapshot,storage);
+  assert.ok(api.explorer.saved.has(String(nike.id)));
+  assert.equal(elements.get('navSaved').textContent,'Saved (1)');
+});
+
+test('all 484 company selectors have distinct quarters in descending order',()=>{
+  for (const c of fullSnapshot.companies){
+    const ends=c.editions.map(e=>e.end);
+    assert.ok(c.editions.every(e=>/^Q[1-4]$/.test(e.period)),c.n);
+    assert.ok(ends.every((end,i)=>i===0 || ends[i-1]>end),c.n);
+    assert.ok(ends.length + Number(!!c.archiveLabel)>=2,c.n);
+    if(c.archiveLabel) assert.match(c.archiveLabel,/^Q[1-4] FY/);
+  }
 });
