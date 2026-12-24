@@ -74,3 +74,14 @@ jobs:
           git commit -m 'data: refresh verified CDS earnings reports'
           git push origin HEAD:main
           echo "published_sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
+  pages:
+    needs: refresh
+    if: needs.refresh.outputs.published_sha != ''
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    uses: ./.github/workflows/pages.yml
+    with:
+      revision: ${{ needs.refresh.outputs.published_sha }}

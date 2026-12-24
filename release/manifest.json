@@ -1,0 +1,21 @@
+{
+  "project": "Company Data and Solutions",
+  "roster_companies": 500,
+  "roster_listings": 503,
+  "holdings_matched_listings": 503,
+  "supported_companies": 482,
+  "excluded_companies": 18,
+  "supported_listings": 485,
+  "total_companies": 484,
+  "curated_profiles": 10,
+  "additional_original_companies": 2,
+  "company_reports": 474,
+  "business_analyses": 474,
+  "verified_company_reports": 474,
+  "partial_company_reports": 0,
+  "visible_quarters": 968,
+  "new_editions": 1558,
+  "companies_updated": 484,
+  "site_sha256": "a05bc08867c2afe395cd708a7d4d04ce1cce5de77339b92ffbeac99027d63d19",
+  "source": "d9845ca46ce8557e7e6fdfdd93e211f0a9fcb7262286b61c04ea0657f331088f"
+}

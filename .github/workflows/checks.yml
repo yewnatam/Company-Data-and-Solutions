@@ -28,3 +28,7 @@ jobs:
       - run: python -m unittest discover -s tests
       - run: python -m cds build
       - run: CDS_PREBUILT=1 node --test tests/web.test.cjs
+      - name: Verify that the release matches the tested build
+        run: |
+          node scripts/package.mjs
+          cmp public/index.html dist/index.html
