@@ -1,41 +1,7 @@
-# GitHub repository setup
+# GitHub review and release
 
-| Setting | Value |
-| --- | --- |
-| Repository | `Company-Data-and-Solutions` |
-| Display title | Company Data and Solutions (CDS) |
-| Version | 1.0.0 |
-| Visibility | Public source for portfolio review |
-| Rights | All rights reserved; not an open-source release |
-| Description | Search company financial data, compare performance, and explore business insights. |
-| Topics | `python`, `sql`, `sqlite`, `javascript`, `html`, `css`, `analytics`, `portfolio` |
-
-Use the intended account's actual username and verified or GitHub-provided
-commit email. The author display name and GitHub username are separate. Do not
-invent account details or add credentials to the repository.
-
-The source folders belong at the repository root, with `README.md` and `LICENSE`
-visible alongside them. The project archive is a transfer copy, not a substitute
-for browsable source files on GitHub.
-
-## Publication
-
-Create the repository, commit the reviewed release, then push `main`. Enable
-GitHub Pages with **GitHub Actions** as its source and run **Publish website** if
-needed. After successful deployment, use the returned URL for the repository's
-Website field and the README's live demo link. See [deployment.md](deployment.md).
-
-Create a Git tag `v1.0.0` at the release commit. The text in [release.md](release.md)
-is the prepared GitHub release description. Future updates can use the same
-repository and website with a new version and changelog entry.
-
-## Project presentation
-
-Show both the live demo and repository links beside the project title. The demo
-lets a visitor use the website; the repository provides the Python pipeline,
-SQL calculations, sources, checks and documentation for technical review.
-
-The code is visible but not offered under an open-source license. GitHub's
-platform terms still allow viewing and forking a public repository; the rights
-notice does not prevent those actions. Third-party data and publications retain
-their own terms.
+1. Open a pull request into `main`. Check the commit history and the [verification workflow](../.github/workflows/checks.yml). The review build uses a disposable PostgreSQL database.
+2. Follow the [review checklist](release.md#review-checklist). Inspect the [README screenshots](../README.md) and run the package locally to verify interactions.
+3. After approval and successful checks, merge the reviewed revision. A merge commit preserves the individual commits. The [Pages workflow](../.github/workflows/pages.yml) publishes the verified package on a push to main.
+4. Check the deployed site before creating a version tag or GitHub release. Use the [release notes](release.md) as the draft. Updating the VERSION file alone creates neither a tag nor a release.
+5. Configure the [refresh workflow](deployment.md#check-for-new-reports) separately if desired. Review a dry run before permitting automated writes to main.

@@ -32,25 +32,6 @@ These totals do not prove the cause. A next research step is to review membershi
 
 ## Reproduce the analysis
 
-Build the database with `python3 -m cds build`. If the SQLite command-line tool is installed, run from the repository root:
-
-```bash
-sqlite3 -header -column .build/companies.sqlite3 < sql/portfolio_queries.sql
-```
-
-Python can run the queries without installing SQLite's command-line tool:
-
-```python
-import sqlite3
-from pathlib import Path
-
-with sqlite3.connect('.build/companies.sqlite3') as connection:
-    connection.row_factory = sqlite3.Row
-    queries = Path('sql/portfolio_queries.sql').read_text(encoding='utf-8')
-    for query in queries.split(';'):
-        if query.strip():
-            for row in connection.execute(query):
-                print(dict(row))
-```
+Run `python -m cds queries` with the PostgreSQL connection from the README.
 
 The second query finds Consumer Staples companies with rising revenue and falling income. It is a research shortlist, not a ranking of investment quality. The third checks missing cash-flow coverage by sector before further comparisons. Both show why data coverage and business context belong alongside calculations.

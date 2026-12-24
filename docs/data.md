@@ -1,3 +1,5 @@
+> Baseline reference. See [2.0 architecture](architecture.md) for report history, automation and new data sources.
+
 # Data selection and review limits
 
 ## Original company profiles
@@ -6,7 +8,7 @@ The ten original CDS profiles retain their original reporting periods, metrics, 
 
 The annual SEC dataset is retained for 482 matched index issuers. Eight original profiles overlap those issuers. TSMC and SpaceX are also searchable as original demo entries and are explicitly outside the saved S&P 500 roster. Total search coverage is 484 companies. “Other original companies” is a browse category for these two entries, not an added GICS sector.
 
-The SQL CSV export remains the annual SEC comparison dataset. Original-profile figures and commentary are stored separately in SQLite and used for the corresponding website reports.
+The SQL CSV export remains the annual SEC comparison dataset. Original-profile figures and commentary are stored separately in PostgreSQL and used for the corresponding website reports.
 
 The snapshot was collected on October 15, 2026 UTC, corresponding to the evening of October 14 in New York. It is a saved dataset and does not refresh when the page opens.
 
