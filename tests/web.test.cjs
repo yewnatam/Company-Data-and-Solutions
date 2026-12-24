@@ -28,7 +28,7 @@ class Element {
   focus(){this.dispatch('focus');}
 }
 
-function createApp(data=snapshot,storage=new Map()) {
+function createApp(data=snapshot,storage=new Map(),navigation=null) {
   const elements=new Map([...template.matchAll(/\bid="([^"]+)"/g)].map(m=>[m[1],new Element(m[1])]));
   elements.get('companyData').textContent=JSON.stringify(data);
   const tabs=[...template.matchAll(/class="tab(?: active)?" data-tab="([^"]+)"/g)].map(m=>{
@@ -42,6 +42,10 @@ function createApp(data=snapshot,storage=new Map()) {
   };
   const localStorage=storage===null?{getItem(){throw Error('blocked');},setItem(){throw Error('blocked');}}:{getItem:key=>storage.get(key)??null,setItem:(key,value)=>storage.set(key,value)};
   const context=vm.createContext({document,window:{scrollTo(){},localStorage}});
+  if (navigation) {
+    context.window.history = navigation.history;
+    document.addEventListener = context.window.addEventListener = (name, fn) => { navigation.listeners[name] = fn; };
+  }
   vm.runInContext(scripts+'\nglobalThis.api={renderCompany,comparisonMarkup,getMatches,analysisFor,metricLabel,fullAmount,amount,change,filingUrl,companies,explorer,directoryMatches,toggleSavedCompany,toggleComparison,hasAnnualComparison,openComparison,comparisonBars};',context);
   return {elements,tabs,api:context.api};
 }
@@ -665,4 +669,50 @@ test('all 484 company selectors have distinct quarters in descending order',()=>
     assert.ok(ends.length + Number(!!c.archiveLabel)>=2,c.n);
     if(c.archiveLabel) assert.match(c.archiveLabel,/^Q[1-4] FY/);
   }
+});
+
+test('browser history restores the directory, report, quarter and tab without duplicate entries', () => {
+  const listeners = {};
+  const entries = [];
+  let index = 0;
+  const history = {
+    get state() { return entries[index]; },
+    replaceState(state) { entries[index] = state; },
+    pushState(state) { entries.splice(++index, entries.length, state); },
+    go(delta) {
+      index += delta;
+      listeners.popstate({state: this.state});
+    }
+  };
+  const {elements, tabs, api} = createApp(fullSnapshot, new Map(), {history, listeners});
+  const search = elements.get('searchInput');
+  search.value = 'NKE';
+  listeners.input({target: search});
+  search.dispatch('keydown', {key: 'Enter'});
+  listeners.keydown({key: 'Enter', target: search});
+  tabs.find(t => t.dataset.tab === 'deepanalysis').dispatch('click');
+  listeners.click();
+  const picker = elements.get('earningsPicker');
+  picker.value = '1';
+  picker.dispatch('change');
+  listeners.change();
+  assert.equal(entries.length, 2);
+  history.go(-1);
+  assert.equal(api.explorer.screen, 'welcome');
+  assert.equal(search.value, 'NKE');
+  history.go(1);
+  assert.equal(api.explorer.screen, 'workspace');
+  assert.equal(api.explorer.company.profile, 'nike');
+  assert.equal(picker.value, '1');
+  assert.ok(elements.get('deepanalysis').classList.contains('active'));
+  history.go(-1);
+  elements.get('navSaved').dispatch('click');
+  listeners.click();
+  elements.get('navCompare').dispatch('click');
+  listeners.click();
+  history.go(-1);
+  assert.equal(api.explorer.screen, 'saved');
+  history.go(1);
+  assert.equal(api.explorer.screen, 'compare');
+  assert.equal(entries.length, 3);
 });

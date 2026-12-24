@@ -238,3 +238,74 @@ byId('earningsPicker').addEventListener('change', () => {
 for (const ticker of ['NVDA','NKE','MCD']) {
   byId('open'+ticker).addEventListener('click',()=>renderCompany(aliasIndex.get(normalizeSearch(ticker))));
 }
+
+// Each screen gets a history entry. Changing tabs or quarters updates that entry.
+function enableBrowserNavigation() {
+  const history = window.history;
+  if (!history?.pushState || !history.replaceState) return;
+
+  function currentPage() {
+    const page = {screen: explorer.screen};
+    if (page.screen === 'workspace') {
+      const company = explorer.company;
+      page.company = String(company.id);
+      page.period = company.editions?.[Number(byId('earningsPicker').value)]?.end ?? 'archive';
+      page.tab = tabs.find(tab => tab.classList.contains('active'))?.dataset.tab;
+    } else if (page.screen === 'welcome' || page.screen === 'notFound') {
+      page.search = byId('searchInput').value;
+      page.sector = byId('sectorFilter').value;
+      page.view = explorer.view;
+      page.count = visibleCount;
+    } else if (page.screen === 'compare') {
+      page.companies = explorer.selected.slice();
+      page.metric = byId('comparisonMetric').value;
+    }
+    return page;
+  }
+
+  function record() {
+    const page = currentPage();
+    const previous = history.state?.cds;
+    const changed = previous && (previous.screen !== page.screen || previous.company !== page.company);
+    if (changed) history.pushState({cds: page}, '');
+    else history.replaceState({...history.state, cds: page}, '');
+  }
+
+  function restore(page) {
+    if (page?.screen === 'workspace') {
+      const company = byCompanyId.get(page.company);
+      if (!company) return reset();
+      const editions = company.editions || [];
+      const index = page.period === 'archive' && company.archiveLabel
+        ? editions.length : editions.findIndex(report => report.end === page.period);
+      renderCompany(company, Math.max(index, 0));
+      if (tabs.some(tab => tab.dataset.tab === page.tab)) activateTab(page.tab);
+    } else if (page?.screen === 'saved') {
+      openSavedPage();
+    } else if (page?.screen === 'compare') {
+      byId('comparisonMetric').value = page.metric;
+      openComparison(page.companies);
+    } else {
+      byId('searchInput').value = page?.search || '';
+      byId('sectorFilter').value = page?.sector || '';
+      explorer.view = page?.view === 'saved' ? 'saved' : 'all';
+      visibleCount = page?.count || 12;
+      showScreen(page?.screen === 'notFound' ? 'notFound' : 'welcome');
+      renderResults();
+    }
+  }
+
+  // Record after the control's own handler has finished rendering the page.
+  if (history.state?.cds) restore(history.state.cds);
+  record();
+  window.addEventListener('popstate', event => restore(event.state?.cds));
+  document.addEventListener('click', record);
+  document.addEventListener('change', record);
+  document.addEventListener('input', event => {
+    if (event.target === byId('searchInput')) record();
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Enter' || event.target.classList.contains('tab')) record();
+  });
+}
+enableBrowserNavigation();
