@@ -84,8 +84,7 @@ function editionProfile(company,r) {
   if (r.earlier) sources.push({title:'Prior-year results',meta:r.prior.join(' to '),url:r.earlier,type:'Company results'});
   const findings = editionInsights({r,company,keys,label,money,value,prior,growth,ratio,base,movement});
   const [title,text] = findings[0];
-  const deepAnalysis = {headline:title,summary:text,cards:[],
-    focusTitle:'Source period',focusText:r.start+' to '+r.end};
+  const deepAnalysis = editionStrategy(company,r,findings,movement);
   const method = r.nineMonths ? 'CDS calculated both fourth quarters from annual totals less the first nine months. ' :
     sequential ? 'The company recast these quarters after changing its fiscal calendar. ' : '';
   return {sequential,name:original?.name||company.n,ticker:original?.ticker||company.t.join(' / '),logo:original?.logo||company.n[0],

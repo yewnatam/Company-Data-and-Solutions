@@ -10,7 +10,7 @@ if (process.env.CDS_PREBUILT !== '1') execFileSync(process.env.PYTHON || 'python
 const fullSnapshot = JSON.parse(fs.readFileSync(path.join(root, 'dist/catalog.json'), 'utf8'));
 const snapshot = {...fullSnapshot,companies:fullSnapshot.companies.map(c=>({...c,editions:[]}))};
 const template = fs.readFileSync(path.join(root, 'web/index.html'), 'utf8');
-const scripts = ['search.js','charts.js','analysis.js','profiles.js','history.js','compare.js','explore.js','app.js'].map(name => fs.readFileSync(path.join(root,'web',name),'utf8')).join('\n');
+const scripts = ['search.js','charts.js','analysis.js','profiles.js','history.js','strategy.js','compare.js','explore.js','app.js'].map(name => fs.readFileSync(path.join(root,'web',name),'utf8')).join('\n');
 const htmlText = value => value.replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
 
 // Event and markup checks, not a browser or CSS layout emulator.

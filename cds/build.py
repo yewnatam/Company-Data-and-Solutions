@@ -134,7 +134,7 @@ def build(root: Path):
         web = root / "web"
         template = (web / "index.html").read_text(encoding="utf-8")
         stylesheet = (web / "styles.css").read_text(encoding="utf-8")
-        scripts = "\n".join((web / name).read_text(encoding="utf-8") for name in ("search.js", "charts.js", "analysis.js", "profiles.js", "history.js", "compare.js", "explore.js", "app.js"))
+        scripts = "\n".join((web / name).read_text(encoding="utf-8") for name in ("search.js", "charts.js", "analysis.js", "profiles.js", "history.js", "strategy.js", "compare.js", "explore.js", "app.js"))
         for marker in ('<link rel="stylesheet" href="styles.css" />', '{{COMPANY_DATA}}', '<!-- APPLICATION_SCRIPTS -->'):
             if template.count(marker) != 1:
                 raise ValueError(f"Unexpected template marker count: {marker}")
