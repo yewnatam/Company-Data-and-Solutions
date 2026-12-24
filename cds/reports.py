@@ -22,7 +22,7 @@ def required_text(record, field):
 def import_reports(db, root):
     records = json.loads((root / "data/reports.json").read_text(encoding="utf-8"))
     known = {row["cik"]: row["end"] for row in db.execute(
-        "SELECT cik, end FROM periods WHERE position = 0")}
+        'SELECT cik, "end" FROM periods WHERE position = 0')}
     originals = {row[0] for row in db.execute(
         "SELECT cik FROM curated_profiles WHERE cik IS NOT NULL")}
     seen = set()
@@ -43,7 +43,7 @@ def import_reports(db, root):
             raise ValueError(f"Duplicate company source identifiers: {cik}")
         if report["status"] == "unavailable" and (sources or evidence):
             raise ValueError(f"Unavailable company report contains evidence: {cik}")
-        db.execute("INSERT INTO company_reports VALUES (?, ?, ?, ?, ?, ?, ?)",
+        db.execute("INSERT INTO company_reports VALUES (%s, %s, %s, %s, %s, %s, %s)",
                    (cik, period_end, report["status"], report.get("headline", ""),
                     report.get("focus_title", ""), report.get("focus_text", ""), report.get("notes", "")))
         for source in sources:
@@ -57,7 +57,7 @@ def import_reports(db, root):
                 raise ValueError(f"Company source publication date differs: {cik}")
             if report["status"] == "verified" and source["access"] != "opened":
                 raise ValueError(f"Verified report has an unopened source: {cik}")
-            db.execute("INSERT INTO report_sources VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)",
+            db.execute("INSERT INTO report_sources VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s)",
                        (cik, source["id"], source["url"], required_text(source, "title"),
                         required_text(source, "publisher"), published, period_end,
                         required_text(source, "kind"), source["access"]))
@@ -67,7 +67,7 @@ def import_reports(db, root):
             if report["status"] == "verified":
                 required_text(item, "metric_label")
                 required_text(item, "metric_value")
-            db.execute("INSERT INTO report_evidence VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+            db.execute("INSERT INTO report_evidence VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s)",
                        (cik, position, item["source_id"], required_text(item, "label"),
                         required_text(item, "text"), required_text(item, "implication"),
                         required_text(item, "action"), item["tone"], item.get("metric_label", ""),
@@ -94,7 +94,7 @@ def import_reports(db, root):
                 raise ValueError(f"Nonpositive published revenue cannot support this comparison: {cik}")
             if metric == "eps" and "dilut" not in label.lower():
                 raise ValueError(f"Published EPS must identify the diluted measure: {cik}")
-            db.execute("INSERT INTO published_financials VALUES (?, ?, ?, ?, ?, ?, ?)",
+            db.execute("INSERT INTO published_financials VALUES (%s, %s, %s, %s, %s, %s, %s)",
                        (cik, metric, fact["current"], fact["prior"], label, fact["unit"], fact["source_id"]))
         components = report.get("revenue_components")
         if components:
@@ -108,10 +108,8 @@ def import_reports(db, root):
                 for component, value in values.items():
                     if isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(value):
                         raise ValueError(f"Invalid bank revenue component: {cik}")
-                    db.execute("INSERT INTO bank_revenue_components VALUES (?, ?, ?, ?, ?)",
+                    db.execute("INSERT INTO bank_revenue_components VALUES (%s, %s, %s, %s, %s)",
                                (cik, position, component, value, components["source_id"]))
-    if db.execute("PRAGMA foreign_key_check").fetchall():
-        raise ValueError("Orphaned company-report evidence")
 
 
 def export_reports(db):
@@ -120,13 +118,13 @@ def export_reports(db):
         cik = row["cik"]
         sources = [dict(source) for source in db.execute(
             "SELECT source_id AS id, url, title, publisher, published, period_end, kind, access "
-            "FROM report_sources WHERE cik = ? ORDER BY source_id", (cik,))]
+            "FROM report_sources WHERE cik = %s ORDER BY source_id", (cik,))]
         evidence = [dict(item) for item in db.execute(
             "SELECT source_id, label, observation AS text, implication, action, tone, metric_label, metric_value "
-            "FROM report_evidence WHERE cik = ? ORDER BY position", (cik,))]
+            "FROM report_evidence WHERE cik = %s ORDER BY position", (cik,))]
         financials = {fact["metric"]: {"current": fact["current_value"], "prior": fact["prior_value"],
                                       "label": fact["label"], "unit": fact["unit"], "source_id": fact["source_id"], "method": fact["method"]}
-                      for fact in db.execute("SELECT * FROM company_financial_pairs WHERE cik = ? ORDER BY metric", (cik,))}
+                      for fact in db.execute("SELECT * FROM company_financial_pairs WHERE cik = %s ORDER BY metric", (cik,))}
         reports[str(cik)] = {"period_end": row["period_end"], "status": row["status"],
                              "headline": row["headline"], "focus_title": row["focus_title"],
                              "focus_text": row["focus_text"], "notes": row["notes"],

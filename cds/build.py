@@ -1,9 +1,9 @@
-"""Validate saved primary-source data, analyze it in SQLite, and build offline HTML."""
+"""Validate saved primary-source data, analyze it in SQL, and build offline HTML."""
 
 import hashlib
 import json
 import os
-import sqlite3
+from .database import connect
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
@@ -13,7 +13,7 @@ from .analysis import export_analyses, import_analyses
 
 
 def json_for_html(value):
-    return json.dumps(value, ensure_ascii=False, separators=(",", ":"), allow_nan=False).replace("&", "\\u0026").replace("<", "\\u003c").replace(">", "\\u003e")
+    return json.dumps(value, sort_keys=True, ensure_ascii=False, separators=(",", ":"), allow_nan=False).replace("&", "\\u0026").replace("<", "\\u003c").replace(">", "\\u003e")
 
 
 def verify_sources(root):
@@ -31,32 +31,29 @@ def verify_sources(root):
     return receipts
 
 
-def make_database(root, path, supported):
-    db = sqlite3.connect(path)
-    db.row_factory = sqlite3.Row
+def make_database(root, supported):
+    db = connect()
     db.executescript((root / "sql/schema.sql").read_text(encoding="utf-8"))
     with db:
         for company in supported:
             cik = company["cik"]
-            db.execute("INSERT INTO companies VALUES (?, ?, ?, ?, ?)",
+            db.execute("INSERT INTO companies VALUES (%s, %s, %s, %s, %s)",
                        (cik, company["name"], company["sector"], company["industry"], json.dumps(company["tickers"])))
-            db.executemany("INSERT INTO aliases VALUES (?, ?)", [(alias, cik) for alias in company["aliases"]])
+            db.executemany("INSERT INTO aliases VALUES (%s, %s)", [(alias, cik) for alias in company["aliases"]])
             for position, fact in enumerate(company["facts"]["revenue"][1:]):
-                db.execute("INSERT INTO periods VALUES (?, ?, ?, ?)", (cik, position, fact["start"], fact["end"]))
+                db.execute("INSERT INTO periods VALUES (%s, %s, %s, %s)", (cik, position, fact["start"], fact["end"]))
             for metric, (concept, current, prior) in company["facts"].items():
                 for position, fact in enumerate((current, prior)):
                     if fact is None:
                         continue
                     year = 2025 if position == 0 else 2024
-                    db.execute("INSERT INTO facts VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
+                    db.execute("INSERT INTO facts VALUES (%s, %s, %s, %s, %s, %s, %s, %s)",
                                (cik, position, metric, concept, fact["val"], "USD-per-shares" if metric == "eps" else "USD", fact["accn"], f"{concept}_{year}.json"))
-        if db.execute("PRAGMA foreign_key_check").fetchall():
-            raise ValueError("Orphaned financial data")
         profiles = json.loads((root / "data/curated.json").read_text(encoding="utf-8"))
         ticker_ids = {ticker: c["cik"] for c in supported for ticker in c["tickers"]}
         for key, profile in profiles.items():
             cik = next((ticker_ids[a.upper()] for a in profile["aliases"] if a.upper() in ticker_ids), None)
-            db.execute("INSERT INTO curated_profiles VALUES (?, ?, ?)", (key, cik, json.dumps(profile, ensure_ascii=False)))
+            db.execute("INSERT INTO curated_profiles VALUES (%s, %s, %s)", (key, cik, json.dumps(profile, ensure_ascii=False)))
         import_reports(db, root)
         import_analyses(db, root)
     return db
@@ -64,27 +61,27 @@ def make_database(root, path, supported):
 
 def export_database(db, counts):
     companies = []
-    for company in db.execute("SELECT * FROM companies ORDER BY name COLLATE NOCASE"):
+    for company in db.execute("SELECT * FROM companies ORDER BY lower(name), cik"):
         cik = company["cik"]
-        periods = [list(row) for row in db.execute("SELECT start, end FROM periods WHERE cik = ? ORDER BY position", (cik,))]
+        periods = [list(row) for row in db.execute('SELECT start, "end" FROM periods WHERE cik = %s ORDER BY position', (cik,))]
         facts = {}
-        for fact in db.execute("SELECT * FROM reported_comparisons WHERE cik = ? ORDER BY metric", (cik,)):
+        for fact in db.execute("SELECT * FROM reported_comparisons WHERE cik = %s ORDER BY metric", (cik,)):
             # Per metric: values, concept, accessions, SQL change, absolute change.
             facts[fact["metric"]] = [fact["current_value"], fact["prior_value"], fact["concept"],
                                      fact["current_accession"], fact["prior_accession"],
                                      fact["change_percent"], fact["absolute_change"]]
-        ratios = [row[0] for row in db.execute("SELECT income_to_revenue_percent FROM reported_income_ratios WHERE cik = ? ORDER BY position", (cik,))]
-        aliases = [row[0] for row in db.execute("SELECT alias FROM aliases WHERE cik = ? ORDER BY alias", (cik,))]
+        ratios = [row[0] for row in db.execute("SELECT income_to_revenue_percent FROM reported_income_ratios WHERE cik = %s ORDER BY position", (cik,))]
+        aliases = [row[0] for row in db.execute("SELECT alias FROM aliases WHERE cik = %s ORDER BY alias", (cik,))]
         entry = {"id": cik, "n": company["name"], "s": company["sector"], "i": company["industry"],
                  "t": json.loads(company["tickers"]), "a": aliases, "p": periods, "m": facts, "r": ratios}
         labels = {row["metric"]: row["label"] for row in db.execute(
-            "SELECT metric, label FROM company_financial_pairs WHERE cik = ?", (cik,))}
+            "SELECT metric, label FROM company_financial_pairs WHERE cik = %s", (cik,))}
         if labels:
             entry["labels"] = labels
             entry["sec_m"] = {fact["metric"]: [fact["current_value"], fact["prior_value"], fact["concept"],
                                                fact["current_accession"], fact["prior_accession"],
                                                fact["change_percent"], fact["absolute_change"]]
-                               for fact in db.execute("SELECT * FROM comparisons WHERE cik = ? ORDER BY metric", (cik,))}
+                               for fact in db.execute("SELECT * FROM comparisons WHERE cik = %s ORDER BY metric", (cik,))}
         companies.append(entry)
     curated = {}
     by_cik = {c["id"]: c for c in companies}
@@ -126,7 +123,7 @@ def build(root: Path):
     working.mkdir(exist_ok=True)
     with TemporaryDirectory(dir=working) as temporary:
         stage = Path(temporary)
-        db = make_database(root, stage / "companies.sqlite3", supported)
+        db = make_database(root, supported)
         try:
             payload = export_database(db, counts)
         finally:
@@ -149,7 +146,6 @@ def build(root: Path):
         (stage / "catalog.json").write_text(json_for_html(payload), encoding="utf-8")
         dist = root / "dist"
         dist.mkdir(exist_ok=True)
-        os.replace(stage / "companies.sqlite3", working / "companies.sqlite3")
         for name in ("index.html", "coverage.json", "buildinfo.json", "catalog.json"):
             os.replace(stage / name, dist / name)
     return dist / "index.html"

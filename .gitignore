@@ -11,3 +11,4 @@ Thumbs.db
 # Local preview and hosting state
 .openai/
 .vercel/
+public/

@@ -1,11 +1,12 @@
 import copy
 import json
-import sqlite3
+import psycopg
 import unittest
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
 from cds.analysis import import_analyses
+from cds.database import connect
 from cds.build import export_database, make_database
 from cds.ingest import collect
 from cds.reports import import_reports
@@ -18,7 +19,7 @@ class CompanyReportTests(unittest.TestCase):
     def setUpClass(cls):
         cls.companies, _, cls.counts = collect(ROOT / 'data')
         cls.temporary = TemporaryDirectory()
-        cls.db = make_database(ROOT, Path(cls.temporary.name) / 'reports.sqlite3', cls.companies)
+        cls.db = make_database(ROOT, cls.companies)
         cls.payload = export_database(cls.db, cls.counts)
         cls.saved = json.loads((ROOT / 'data/reports.json').read_text())
         cls.analyses = json.loads((ROOT / 'data/analysis.json').read_text())
@@ -79,15 +80,15 @@ class CompanyReportTests(unittest.TestCase):
             components = report.get('revenue_components')
             if not components:
                 continue
-            row = self.db.execute("SELECT * FROM company_financial_pairs WHERE cik = ? AND metric = 'revenue'", (report['id'],)).fetchone()
+            row = self.db.execute("SELECT * FROM company_financial_pairs WHERE cik = %s AND metric = 'revenue'", (report['id'],)).fetchone()
             self.assertEqual(row['method'], 'sum_components')
             self.assertEqual(row['current_value'], sum(components['current'].values()))
             self.assertEqual(row['prior_value'], sum(components['prior'].values()))
             self.assertIn('calculated', row['label'])
 
     def test_sql_does_not_allow_an_observation_to_point_to_another_company(self):
-        with self.assertRaises(sqlite3.IntegrityError):
-            self.db.execute("INSERT INTO report_evidence VALUES (?,0,'missing','x','x','x','x','medium','','')", (1,))
+        with self.assertRaises(psycopg.IntegrityError), self.db.conn.transaction():
+            self.db.execute("INSERT INTO report_evidence VALUES (%s,0,'missing','x','x','x','x','medium','','')", (1,))
 
     def check_rejected(self, change, message):
         report = copy.deepcopy(next(r for r in self.saved if r['status'] == 'verified'))
@@ -96,12 +97,11 @@ class CompanyReportTests(unittest.TestCase):
             root = Path(directory)
             (root / 'data').mkdir()
             (root / 'data/reports.json').write_text(json.dumps([report]))
-            db = sqlite3.connect(':memory:')
-            db.row_factory = sqlite3.Row
+            db = connect()
             db.executescript((ROOT / 'sql/schema.sql').read_text())
-            db.execute('INSERT INTO companies VALUES (?, ?, ?, ?, ?)', (report['id'], 'Test issuer', 'Sector', 'Industry', '[]'))
+            db.execute('INSERT INTO companies VALUES (%s, %s, %s, %s, %s)', (report['id'], 'Test issuer', 'Sector', 'Industry', '[]'))
             end = next(c['p'][0][1] for c in self.payload['companies'] if c['id'] == report['id'])
-            db.execute('INSERT INTO periods VALUES (?, 0, ?, ?)', (report['id'], '2025-01-01', end))
+            db.execute('INSERT INTO periods VALUES (%s, 0, %s, %s)', (report['id'], '2025-01-01', end))
             try:
                 with self.assertRaisesRegex(ValueError, message):
                     import_reports(db, root)
@@ -132,11 +132,10 @@ class CompanyReportTests(unittest.TestCase):
             (root / 'data').mkdir()
             (root / 'data/reports.json').write_text(json.dumps([report]))
             (root / 'data/analysis.json').write_text(json.dumps([analysis]))
-            db = sqlite3.connect(':memory:')
-            db.row_factory = sqlite3.Row
+            db = connect()
             db.executescript((ROOT / 'sql/schema.sql').read_text())
-            db.execute('INSERT INTO companies VALUES (?, ?, ?, ?, ?)', (report['id'], 'Test issuer', 'Sector', 'Industry', '[]'))
-            db.execute('INSERT INTO periods VALUES (?, 0, ?, ?)', (report['id'], '2025-01-01', report['period_end']))
+            db.execute('INSERT INTO companies VALUES (%s, %s, %s, %s, %s)', (report['id'], 'Test issuer', 'Sector', 'Industry', '[]'))
+            db.execute('INSERT INTO periods VALUES (%s, 0, %s, %s)', (report['id'], '2025-01-01', report['period_end']))
             try:
                 import_reports(db, root)
                 with self.assertRaisesRegex(ValueError, message):
