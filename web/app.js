@@ -112,7 +112,7 @@ function analysisFor(company) {
   return {insights, operatingInsights, deepAnalysis, marginChange, report};
 }
 
-function renderCompany(company) {
+function renderArchive(company) {
   explorer.company = company;
   updateCompanyTools();
   if (company.profile) return renderCuratedCompany(company, snapshot.curated[company.profile]);
@@ -229,3 +229,12 @@ setText('notFoundDetail', `Search the original ten company profiles or the expan
 activateTab('overview');
 initializeExplorer();
 renderResults();
+
+byId('earningsPicker').addEventListener('change', () => {
+  const index = Number(byId('earningsPicker').value);
+  const c = explorer.company;
+  if (c && Number.isInteger(index) && index>=0 && index<c.editions.length+Number(!!c.archiveLabel)) renderCompany(c,index,true);
+});
+for (const ticker of ['NVDA','NKE','MCD']) {
+  byId('open'+ticker).addEventListener('click',()=>renderCompany(aliasIndex.get(normalizeSearch(ticker))));
+}

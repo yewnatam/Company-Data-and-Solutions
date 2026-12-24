@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
-<title>Company Data and Solutions</title>
+<title>CDS 2.0 · Company Data and Solutions</title>
 <meta name="description" content="Company financial performance, market signals, and plain English business analysis." />
 <link rel="stylesheet" href="styles.css" />
 </head>
@@ -19,7 +19,6 @@
 
   <main id="welcome">
     <div class="welcomeInner">
-      <div class="eyebrow">Company data intelligence</div>
       <h1>Explore companies. Understand the numbers.</h1>
       <p class="sub">Search a supported public company to explore verified financial data, performance trends, market signals, and straightforward explanations of what the numbers actually mean.</p>
 
@@ -28,6 +27,7 @@
         <button id="analyzeBtn">Analyze company</button>
       </div>
 
+      <div class="quickReports"><span>Explore earnings</span><button id="openNVDA">NVIDIA</button><button id="openNKE">Nike</button><button id="openMCD">McDonald’s</button></div>
       <p class="coverageText" id="coverageText">484 companies available · Source linked financial data · Browse by sector</p>
       <div class="directoryHeader"><div class="directoryTabs" role="group" aria-label="Company list"><button id="allCompaniesTab" type="button" aria-pressed="true">All companies</button><button id="savedCompaniesTab" type="button" aria-pressed="false">Saved (0)</button></div><span class="localSaveNote">Saved in this browser</span></div>
       <div class="browseHead"><label for="sectorFilter">Browse by sector</label><select id="sectorFilter" aria-label="Filter by sector"></select></div>
@@ -72,8 +72,9 @@
           <div class="snapshot">
             <div class="reportCard">
               <div class="snapshotLabel" id="periodLabel">Annual reporting period</div>
+              <select hidden id="earningsPicker" aria-labelledby="periodLabel" aria-describedby="periodEnd"></select>
               <div class="reportMain" id="periodMain"></div>
-              <div class="reportSub" id="periodEnd"></div>
+              <div class="reportSub" id="periodEnd" aria-live="polite"></div>
             </div>
           </div>
         </div>
@@ -104,7 +105,7 @@
             <div class="panelHead"><h3 id="comparisonHeading">Annual comparison</h3><span id="comparisonPeriod">Current vs. prior annual period</span></div>
             <div class="panelBody">
               <div class="chartFrame" id="chartFrame">
-                <div id="barChart" role="group" aria-label="Annual comparison with exact values"></div>
+                <div id="barChart" role="group" aria-label="Period comparison with exact values"></div>
               </div>
               <div class="chartNote" id="overviewChartNote"></div>
             </div>
@@ -127,7 +128,7 @@
           <div><h2>Financials</h2><p id="financialSubtitle">Full reported USD amounts and matched annual comparisons. EPS is USD per share.</p></div>
         </div>
         <div class="tableWrap"><table class="dataTable">
-          <thead><tr><th scope="col">Metric</th><th scope="col">Current</th><th scope="col">Prior year</th><th scope="col">Change</th></tr></thead>
+          <thead><tr><th scope="col">Metric</th><th scope="col">Current</th><th scope="col" id="priorHeading">Prior year</th><th scope="col">Change</th></tr></thead>
           <tbody id="financialTable"></tbody>
         </table></div>
 
