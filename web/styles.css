@@ -329,3 +329,21 @@ button:disabled{cursor:default;opacity:.45}
   .compareDock{bottom:10px;width:calc(100% - 20px);padding:14px;gap:12px;align-items:flex-end}.dockActions{gap:10px;justify-content:flex-end}.dockActions .solidButton{font-size:11px;padding:10px}.dockCompanies{gap:5px}.selectionChip{font-size:10px;padding:6px 8px;gap:8px}.hasCompareDock{padding-bottom:130px}
   .featureNotice{right:12px;max-width:calc(100% - 24px)}
 }
+
+/* Earnings navigation and review links */
+.quickReports{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px;margin:16px auto;font-size:13px;color:var(--muted)}
+.quickReports button{color:var(--ink);font:inherit;font-weight:700;background:#fff;border:1px solid var(--line-strong);padding:7px 12px;cursor:pointer}
+.quickReports button:hover{background:var(--soft);border-color:var(--green-dark)}
+#earningsPicker{max-width:100%;width:350px;margin-top:6px;cursor:pointer;padding:10px 5px;font:700 14px system-ui;color:var(--ink);background:#fff;border:1px solid var(--line-strong);border-radius:0}
+#earningsPicker:focus-visible,.quickReports button:focus-visible{outline:2px solid var(--green-dark);outline-offset:2px}
+.reportCard{max-width:100%}
+.snapshot,.companyIdentity{min-width:0}
+.reportCard select[hidden],.reportMain[hidden]{display:none}
+@media(max-width:700px){#earningsPicker{width:100%;font-size:13px}.quickReports span{width:100%;text-align:center}.sourceMeta{overflow-wrap:anywhere}}
+.planCard h5{font-size:14px;margin:18px 0 6px}
+.planCard a{display:inline-block;color:var(--ink);font-weight:700;font-size:13px;margin-top:10px}
+.trialSteps{padding:0 0 0 22px}
+.trialSteps li{padding:10px 0 10px 4px;font-size:14px;line-height:1.55;border-top:1px solid var(--line)}
+.trialSteps li::marker{color:var(--green-dark);font-weight:850}
+.kpis{padding:0;display:flex;gap:7px;flex-wrap:wrap;list-style:none}
+.kpis li{background:var(--soft);border:1px solid var(--line);font-weight:650;font-size:13px;padding:7px 10px}

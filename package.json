@@ -1,0 +1,7 @@
+{
+  "name": "company-data-and-solutions",
+  "private": true,
+  "engines": {
+    "node": "26.x"
+  }
+}

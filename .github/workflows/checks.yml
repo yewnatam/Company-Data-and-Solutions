@@ -1,30 +1,34 @@
-name: Project checks
-
+name: Verify CDS
 on:
-  push:
-  pull_request:
   workflow_dispatch:
-
+  pull_request:
 permissions:
   contents: read
-
 jobs:
   test:
     runs-on: ubuntu-latest
-    strategy:
-      matrix:
-        python: ['3.11', '3.12', '3.13']
+    services:
+      postgres:
+        image: postgres:17.11
+        env:
+          POSTGRES_PASSWORD: cds_ci_only
+        ports: ['5432:5432']
+        options: --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      CDS_DATABASE_URL: postgresql://postgres:cds_ci_only@localhost:5432/postgres
     steps:
       - uses: actions/checkout@v6
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         with:
-          python-version: ${{ matrix.python }}
-      - uses: actions/setup-node@v4
+          python-version-file: '.python-version'
+      - uses: actions/setup-node@v6
         with:
-          node-version: '22'
-      - name: Test the Python data pipeline
-        run: python -m unittest discover -s tests -v
-      - name: Test search, rendering, and chart calculations
-        run: node --test tests/web.test.cjs
-      - name: Build the website
-        run: python -m cds build
+          node-version-file: 'package.json'
+      - run: python -m pip install -r requirements.txt
+      - run: python -m unittest discover -s tests
+      - run: python -m cds build
+      - run: CDS_PREBUILT=1 node --test tests/web.test.cjs
+      - name: Verify that the release matches the tested build
+        run: |
+          node scripts/package.mjs
+          cmp public/index.html dist/index.html

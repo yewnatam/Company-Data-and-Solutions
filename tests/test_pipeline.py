@@ -3,7 +3,7 @@ import json
 import math
 import re
 import shutil
-import sqlite3
+import psycopg
 import unittest
 from html.parser import HTMLParser
 from pathlib import Path
@@ -21,7 +21,7 @@ class PipelineTests(unittest.TestCase):
         cls.companies, cls.excluded, cls.counts = collect(ROOT / 'data')
         cls.frames = load_sources(ROOT / 'data')
         cls.temporary = TemporaryDirectory()
-        cls.db = make_database(ROOT, Path(cls.temporary.name) / 'test.sqlite3', cls.companies)
+        cls.db = make_database(ROOT, cls.companies)
         cls.payload = export_database(cls.db, cls.counts)
 
     @classmethod
@@ -37,10 +37,16 @@ class PipelineTests(unittest.TestCase):
         self.assertEqual(self.counts['excluded_companies'], 18)
         self.assertEqual(len({c['cik'] for c in self.companies}), 482)
 
+    def test_database_alias_order_is_independent_of_server_locale(self):
+        for company in self.payload['companies']:
+            if isinstance(company['id'], int):
+                with self.subTest(cik=company['id']):
+                    self.assertEqual(company['a'], sorted(company['a']))
+
     def test_all_eleven_sectors_have_supported_companies(self):
         self.assertEqual(len({c['sector'] for c in self.companies}), 11)
 
-    def test_curated_profiles_survive_sqlite_and_keep_nonindex_originals_distinct(self):
+    def test_curated_profiles_survive_postgres_and_keep_nonindex_originals_distinct(self):
         original = json.loads((ROOT / 'data/curated.json').read_text())
         self.assertEqual(self.payload['curated'], original)
         self.assertEqual(self.payload['coverage']['total_companies'], 484)
@@ -99,9 +105,9 @@ class PipelineTests(unittest.TestCase):
         self.assertTrue(all(c['cik'] not in included and c['reason'] for c in self.excluded))
 
     def test_foreign_keys_and_bound_alias_queries_protect_the_relational_model(self):
-        with self.assertRaises(sqlite3.IntegrityError):
-            self.db.execute('INSERT INTO aliases VALUES (?, ?)', ('orphan', 1))
-        self.assertIsNone(self.db.execute('SELECT cik FROM aliases WHERE alias = ?', ("aapl' OR 1=1 --",)).fetchone())
+        with self.assertRaises(psycopg.IntegrityError), self.db.conn.transaction():
+            self.db.execute('INSERT INTO aliases VALUES (%s, %s)', ('orphan', 1))
+        self.assertIsNone(self.db.execute('SELECT cik FROM aliases WHERE alias = %s', ("aapl' OR 1=1 --",)).fetchone())
 
     def test_every_saved_input_matches_its_checksum(self):
         verify_sources(ROOT)

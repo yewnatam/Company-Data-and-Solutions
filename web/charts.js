@@ -11,7 +11,7 @@ function comparisonMarkup(items, options = {}) {
       const missing = value === null;
       const width = missing ? 0 : Math.abs(value) / range * 100;
       const left = missing ? zero : (Math.min(0, value) - minimum) / range * 100;
-      return `<div class="compareRow"><span class="comparePeriod">${period === 'current' ? 'Current' : 'Prior year'}</span>
+      return `<div class="compareRow"><span class="comparePeriod">${period === 'current' ? 'Current' : options.sequential ? 'Prior quarter' : 'Prior year'}</span>
         <span class="compareTrack" aria-hidden="true"><span class="compareZero" style="left:${zero}%"></span><span class="compareFill ${period}" style="left:${left}%;width:${width}%"></span></span>
         <span class="compareValue" title="${escapeHtml(missing ? 'Not supplied' : item[period + 'Label'] ?? fullAmount(value))}">${escapeHtml(missing ? 'Not supplied' : item[period + 'Label'] ?? amount(value))}</span></div>`;
     }).join('');

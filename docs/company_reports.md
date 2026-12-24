@@ -1,3 +1,5 @@
+> Baseline reference. See [2.0 architecture](architecture.md) for report history, automation and new data sources.
+
 # Company publication methods
 
 **Research completed: October 18, 2026 · Financial snapshot: October 15, 2026**
@@ -18,7 +20,7 @@ Each reviewed report contains four observations selected from its actual busines
 
 The existing website views use these records. No additional navigation section is required. The ten original profiles are kept in their original reporting snapshots and do not receive this annual commentary.
 
-`analysis.json` contains the additional profiles' business recommendations. The lead and main focus synthesize strengths, weaknesses and the most useful direction. Each of four cards includes three practical actions. Its internal evidence references point to the same company's published observations; those relationships are retained in SQLite. The website follows the original card layout, with publication links collected in Sources.
+`analysis.json` contains the additional profiles' business recommendations. The lead and main focus synthesize strengths, weaknesses and the most useful direction. Each of four cards includes three practical actions. Its internal evidence references point to the same company's published observations; those relationships are retained in PostgreSQL. The website follows the original card layout, with publication links collected in Sources.
 
 ## Financial pairs
 
@@ -30,6 +32,6 @@ For a bank that publishes annual GAAP net interest income and noninterest income
 
 ## Reproduce and inspect
 
-Run `python3 -m cds build` to import the saved records into SQLite and rebuild the offline report. `company_reports`, `report_sources`, `report_evidence`, and `published_financials` expose the research relationships. `business_analyses`, `analysis_cards`, and `analysis_evidence` retain recommendations and their supporting observations. `comparisons` remains the original SEC view; `reported_comparisons` and `reported_income_ratios` calculate the website's selected measures.
+Run `python3 -m cds build` to import the saved records into PostgreSQL and rebuild the offline report. `company_reports`, `report_sources`, `report_evidence`, and `published_financials` expose the research relationships. `business_analyses`, `analysis_cards`, and `analysis_evidence` retain recommendations and their supporting observations. `comparisons` remains the original SEC view; `reported_comparisons` and `reported_income_ratios` calculate the website's selected measures.
 
 The build makes no network requests. Public source links need internet access; the stored observations, analysis and comparisons remain readable offline. Publication content can change or move after the research date. Automated checks protect identity, relationships, units, periods and calculations; they are not an external financial audit.

@@ -1,36 +1,27 @@
-# Company Data and Solutions 1.0.0
+# Company Data and Solutions 2.0.0
 
-Company Data and Solutions is a searchable company analysis website built using Python, SQL/SQLite, JavaScript, HTML and CSS.
+Proposed release for review
 
-## Included
+## What changed
 
-- 484 searchable company profiles and sector browsing.
-- Browser-local Saved companies with an updating count.
-- Annual comparisons for two or three companies, with dates and measure labels.
-- Overview, Financials, Markets, Insights, Deep Analysis and source references.
-- A reproducible data pipeline and automated checks.
+Each of the 484 companies opens on its newest available quarter. The earnings selector includes the fiscal quarter, fiscal year and report date. Switch between the first 968 reports without leaving the current tab. Future validated quarters extend the list.
 
-## Reporting scope
+Insights explain the selected period’s financial changes. Deep Analysis pairs the evidence with a proposed business action, a way to test it and measures to monitor. These are hypotheses. The reported numbers cannot establish what a pilot will achieve.
 
-The saved index roster supports 482 matched annual issuers. The original ten
-profiles retain their own reporting snapshots; eight overlap the annual cohort
-and two remain additional entries. Eighteen index issuers are excluded under
-the matching rules. Each report displays its own period and definitions.
+PostgreSQL now handles financial builds. Python checks SEC filings and matches comparable periods. GitHub Actions can refresh the archive on weekdays after explicit setup. Visitors use a static page, and the existing saved-company list remains available on the same browser and origin.
 
-The website uses saved results rather than a live financial feed. Source
-relationships and calculations can be checked in the code, but automated tests
-do not replace a fresh audit of every company disclosure.
+## Coverage and limits
 
-## Availability
+The separate annual comparison covers 482 companies. Of the initial quarterly reports, 62 use calculated fourth-quarter amounts. The FedEx and FedEx Freight recast June quarters use March comparators. Jabil’s preliminary results may change. See [verification](verification.md) for the detailed exceptions and [methodology](architecture.md) for the calculations.
 
-Source is published for portfolio review with all rights reserved. This release
-is not offered under an open-source license. Third-party material retains its
-own rights and terms. See `LICENSE` and `docs/data.md`.
+## Review checklist
 
-## Run
+- Open Nike and switch between Q2 and Q1 FY2027. Confirm the date, figures, Markets, Insights, Deep Analysis and Sources change together.
+- Select Air Products and trace the margin comparison to its supporting reports. Check that the proposed production trial has a measurable outcome.
+- Open NVIDIA and McDonald’s. Verify that the operating evidence applies to the selected quarter.
+- Save a company and reload in the same browser. Compare Costco, Walmart and Target and check the annual dates.
+- Review the [local test results](verification.md#test-coverage) and the pull request checks before publishing.
 
-```bash
-python3 -m cds build
-```
+## Upgrade notes
 
-Open `dist/index.html`. See `docs/deployment.md` for hosting and future updates.
+A full rebuild requires PostgreSQL. For a static preview, use the packaged site with Node.js. [Setup and deployment](deployment.md) covers both paths and the separate steps to opt into scheduled updates.

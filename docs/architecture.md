@@ -1,23 +1,50 @@
-# Architecture
+# Reporting architecture
 
-`python3 -m cds build` follows four stages: verify saved sources, match comparable facts, analyze them in SQLite, and create a self-contained website.
+## Financial data
 
-The importer groups share listings by CIK and retains all ticker aliases. It checks the factual roster against saved official ETF holdings and SEC identity mappings. Standard accounting concepts are selected in a fixed order. Fiscal dates must match exactly for each period; missing optional comparisons remain absent.
+The October 2026 baseline in `data/raw`, `curated.json` and `reports.json` is frozen. Its annual comparisons retain the original 2025 and 2024 frames. `cds/periods.py` identifies each issuer’s original cutoff. The history layer reads subsequent fiscal periods from the filings, including fiscal years that differ from calendar years.
 
-SQLite stores companies, aliases, fiscal periods, and numeric facts separately. Foreign keys protect issuer/period relationships. Bound parameters handle aliases and company filters. Facts retain the accounting concept, source file and accession. SQL views calculate current/prior changes and income-to-revenue ratios without confusing nonpositive prior amounts with valid growth denominators.
+The [SEC data APIs](https://www.sec.gov/search-filings/edgar-application-programming-interfaces) supply submissions and Company Facts. `cds/etl.py` matches pairs within one filing using the same concept, currency and period lengths. For missing consolidated facts, `cds/inline.py` filters XBRL contexts by issuer and excludes segment contexts. Bank net revenue can use net interest plus noninterest income when both values are available. Percent growth is omitted for nonpositive prior values.
 
-The browser payload includes the supported annual records and ten original curated profiles. The `curated_profiles` table retains those profiles as JSON, with a nullable link to their index CIK. The renderer chooses a complete original profile or an annual report; it does not paste quarterly commentary onto annual figures. TSMC and SpaceX have distinct original-profile identifiers and remain outside the index coverage count.
+The dropdown starts at the issuer-specific period end in `data/quarter-starts.json`. At launch it contains two consecutive quarters for every issuer. New quarters appear first. The build rejects duplicates or gaps. Ten prior quarters use the original reviewed profiles. Older and annual data remain in the source files for analysis and comparison.
 
-Company publications are normalized into `company_reports`, `report_sources`, `report_evidence` and `published_financials`. Foreign keys bind each observation and optional financial pair to the correct issuer and source. The importer checks the displayed fiscal year, source access, URL scheme, publication dates, finite amounts and units. An unopened source cannot be marked verified, and an adjusted measure cannot replace a GAAP financial row.
+For Q4, a directly supplied release takes precedence. Otherwise `cds/quarters.py` matches a 10-K to the cumulative period in its Q3 filing. Each measure uses a common tag, currency and year start in both years. The difference yields Q4, including longer retail quarters at Costco and AutoZone. EPS and ratios are never subtracted. The annual and interim inputs are saved for reconciliation. Rounding, restatements or scope changes can produce differences from a separate earnings release. Review those exceptions before replacing a calculation. Item 2.02 announcements are associated only when a single event fits the date window. A filing date remains visible when the announcement is unconfirmed.
 
-`company_financial_pairs` combines directly published comparisons with explicitly calculated bank revenue, where both years have complete GAAP net-interest and noninterest-income components. `reported_comparisons` selects that company pair when present and otherwise retains the SEC comparison. `reported_income_ratios` uses those same displayed definitions. The exported record also retains the original SEC measures when a company pair replaces them, enabling source reconciliation without destroying the input facts.
+## Storage and output
 
-`business_analyses` stores a company's overall read and main priority. `analysis_cards` stores four conclusions and their three recommended actions. `analysis_evidence` binds each card to the same issuer's verified observations with foreign keys. The build rejects missing evidence, duplicate or incomplete action lists and source URLs inside analysis content. All four observations must be considered in the analysis.
+The durable source is a set of checksum-verified, normalized JSON records in `data/editions`. Each record stores a CIK, period boundaries, fiscal label, prior interval, filing or announcement link and comparable amounts. The archive key uses CIK, period end and period type. Data changes are additive. Corrections and amendments require review before replacing a stored edition.
 
-Deep Analysis uses the original card structure: a business conclusion, supporting facts and three specific actions. The lead weighs strengths against weaknesses, and the main focus recommends a direction. Publication links appear in Sources. Original company-specific writeups are preserved verbatim. Operating measures continue to populate the existing Markets panel.
+The PostgreSQL build creates the original annual schema and the release tables in a fresh schema. Foreign keys bind the paired amounts to each report. The growth view calculates changes against the paired comparison period. The exporter serializes the results into a local HTML file and an audit manifest, then rolls the transaction back. This keeps database credentials and database runtime off the website. See [schema](../sql/schema.sql) and [history](../sql/history.sql).
 
-Search supports exact aliases and partial name/ticker matches, plus a sector filter. The directory renders twelve results initially and adds twelve at a time. All six existing CDS views remain within one selected-company workspace.
+## Interpretation
 
-Horizontal chart bars share a signed numeric scale. Current and prior periods are directly labeled, unavailable facts have no quantitative mark, and EPS remains outside currency-total charts. Text is escaped before markup insertion. Filing URLs are constructed from validated numeric CIKs and accession formats; source links use `noopener noreferrer`.
+`web/history.js` selects one record for all six tabs and keeps the open tab selected. New insights use year-over-year changes, income relative to sales and available expense measures. Each approved operating narrative applies to its named release only. `web/strategy.js` provides the proposals, three actions, KPIs, expected impact and evidence links. The high-priority rule flags losses, a revenue decline or a drop in income relative to revenue of more than one percentage point. Otherwise, an improved ratio is positive and remaining cases receive medium priority. These are CDS judgments.
 
-The build prepares all results in a temporary directory before installing generated output. The source snapshots and explicit fixed date make builds deterministic. No network calls, secrets, or external runtime dependencies are used during the build or normal browser interaction.
+The historical baseline preserves the original written analysis. New narratives use the current rule set, so editing the rules can change the wording of earlier generated views. Sector templates can repeat across companies. Detailed channel data and sales drivers require review when an issuer changes how it reports.
+
+## Following one quarter through the build
+
+```mermaid
+flowchart TD
+  A["SEC submissions"] --> B["Identify new fiscal periods"]
+  B --> C["Match amounts in Company Facts or inline statements"]
+  C --> D{"Complete quarterly pair?"}
+  D -->|Yes| F["Check units, sources and continuity"]
+  D -->|Missing Q4| E["Match annual and cumulative interim amounts"]
+  E --> F
+  D -->|Unresolved| G["Record for review"]
+  F -->|Gap| G
+  F -->|Valid| H["Store edition by issuer and period"]
+  H --> I["Calculate comparisons in PostgreSQL"]
+  I --> J["Build and test the static site"]
+```
+
+## Reading the measures
+
+- **Absolute change** equals the current amount minus the comparison amount. A loss keeps its sign.
+- **Growth** equals 100 times the change divided by the comparison amount when that amount is positive.
+- **Operating margin** divides operating income by revenue. A move from 0.53% to 17.81% is an increase of 17.28 percentage points based on the displayed values. The calculations use the underlying amounts before rounding.
+- **Calculated Q4** equals the full year less the cumulative period through Q3, computed separately for each year. A fiscal year label follows the issuer even when it differs from the calendar year.
+- **Comparison dates** usually refer to the same quarter one year earlier. A sequential comparison uses an earlier quarter as labeled. The two visible options select reports, each with its own comparison interval.
+
+A fresh report can supply financial comparisons before detailed operating measures are available. Report-specific commentary stays attached to its source period. Review [exceptions](verification.md) before comparing growth across issuers.

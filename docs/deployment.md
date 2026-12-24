@@ -1,65 +1,41 @@
-# Deployment and updates
+# Build, refresh and publish
 
-## Recommended host: GitHub Pages
+## Preview a branch
 
-CDS produces a static website. Python and SQLite run during the build; visitors
-use the generated HTML, CSS and JavaScript. GitHub Pages can host this output
-from the same repository that contains the source.
+Use Node.js 26 LTS to run `node scripts/package.mjs` from the repository root. Open `public/index.html`. The script checks the input digest and the decompressed HTML against the [manifest](../release/manifest.json). The file works locally without PostgreSQL. The saved list belongs to the browser and site origin. A local file or another domain has separate storage.
 
-### First deployment
+## Rebuild the package
 
-1. Create the public repository `Company-Data-and-Solutions` in the intended
-   GitHub account and upload the source folders as files, rather than uploading
-   only an archive.
-2. In the repository settings, open **Pages** and set the publishing source to
-   **GitHub Actions**.
-3. Push the release to `main`, or run **Actions → Publish website → Run workflow**.
-4. Wait for the build and deployment jobs to succeed. Use the URL returned by
-   the deployment, and add that real URL to the repository About area and README.
-5. Open the site in a signed-out browser. Try search, a company report, Saved
-   and a three-company comparison.
+Follow the [PostgreSQL setup](../README.md#rebuild-and-test). After changing files under `data`, `cds`, `web` or `sql`, run these commands from a clean checkout with the development database connected.
 
-The workflow runs the Python data checks and JavaScript interface checks before
-building and publishing `dist/`. A failed check stops that deployment.
-
-### Future updates
-
-Make a branch, change the source, and run:
-
-```bash
-python3 -m unittest discover -s tests -v
-node --test tests/web.test.cjs
-python3 -m cds build
+```sh
+python -m cds build
+python -m unittest discover -s tests
+CDS_PREBUILT=1 node --test tests/web.test.cjs
+node scripts/package.mjs --pack
+node scripts/package.mjs
+cmp public/index.html dist/index.html
 ```
 
-Review `dist/index.html`, commit the changes and merge the branch into `main`.
-The Pages workflow then deploys the tested website. Data updates also require
-the source and fiscal-period review described in [data.md](data.md).
+Commit both files in `release/` with their corresponding sources. The pull request check repeats the database build and compares its output with the packaged HTML.
 
-For a new release, update `VERSION` and `CHANGELOG.md`, tag the corresponding
-commit, and publish release notes. Use `1.0.1` for a small fix, `1.1.0` for an
-additional compatible feature, or `2.0.0` for a breaking change.
+## Check for new reports
 
-### Roll back
+For a local check, set `SEC_USER_AGENT` in the environment to the project name and a monitored contact email. Run `python -m cds build`, then `python -m cds.refresh`. Inspect `.build/refresh.json` for errors, gaps, unmatched periods and earnings exhibits requiring review. Use `python -m cds.refresh --apply` to write additions locally, then rebuild and test as above. Keep credentials and local audit files out of Git.
 
-Revert the problematic source change through a new commit on `main` and let the
-workflow build and deploy that reviewed state. Keep the Git history so the
-change and reversal remain visible.
+After the workflow reaches the default branch, set the repository Actions secret `SEC_USER_AGENT`. Run **Actions → Refresh CDS reports → Run workflow** on `main` with **Save verified reports** unchecked. This stages changes on a temporary runner. Review the **refresh-audit** artifact within ten days. An issuer error stops the update. A gap holds back the affected series while other valid additions can proceed.
 
-## Alternative host: Vercel
+### Opt in to publishing changes
 
-The same static output can be hosted on Vercel. The site does not require a
-serverless Python function or a live database. For this release, GitHub Pages
-is the configured deployment route; Vercel is an alternative rather than a
-second automatic deployment.
+Checking **Save verified reports** on a manual run enables publication for that run. To also allow weekday updates at 09:37 UTC, set the Actions repository variable `CDS_ENABLE_REFRESH` to `true`. Remove the variable or set it to `false` to stop scheduled updates. Manual runs stay available.
 
-The included `vercel.json` sets the framework to Other, runs the project checks
-and Python build, and uses `dist` as the output directory. Import the repository
-in Vercel and verify its build environment supplies Python 3.11 or later and
-Node.js 22 or later. Confirm the deployment succeeds before adding its URL.
+The workflow uses a temporary PostgreSQL 17.11 service. After validation and tests pass, the job commits changed editions and their package directly to `main` and calls the Pages workflow for that commit. No changes means no commit. This requires permission for the workflow to write to the branch. If branch rules require pull requests, leave automatic saving off and submit local updates through a reviewed branch.
 
-## Build files and local files
+## Hosting
 
-`dist/` and `.build/` are regenerated rather than committed. Local hosting state,
-environment files, caches and bytecode remain ignored. No credentials are
-needed by the website or the saved-data build.
+- **GitHub Pages** uses GitHub Actions as the Pages source. A push to `main` runs **Publish website**. The job verifies the export and publishes only `public/`. Opening a pull request runs the checks separately.
+- **Vercel** can import the repository with its root at the project root. [vercel.json](../vercel.json) sets the build command to `node scripts/package.mjs` and output directory to `public`. The [Node.js setting](../package.json) selects the latest 26.x patch. A Vercel project connection and its production branch are configured on the host. The static site needs no database or SEC secrets.
+
+## Recovery
+
+If validation fails, inspect the job log and refresh audit before retrying. If publication fails after the data commit, verify the current main revision and rerun **Publish website** on main. For an incorrect update, pause the schedule, revert the affected records and matching package together on a branch, rerun checks and review the corrective pull request.

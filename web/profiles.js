@@ -16,7 +16,7 @@ function renderCuratedCharts(profile) {
         currentLabel: indexed && !/index/i.test(item.currentLabel) ? `${item.current} · ${item.currentLabel}` : item.currentLabel,
         priorLabel: indexed && !/index/i.test(item.priorLabel) ? '100 · base' : item.priorLabel};
     });
-    byId(target).innerHTML = comparisonMarkup(items, {unit, divisor: 1});
+    byId(target).innerHTML = comparisonMarkup(items, {unit, divisor: 1, sequential: profile.sequential});
     byId(note).textContent = items.some(item => item.prior === null)
       ? 'Not supplied means unavailable in the snapshot. It is not plotted as a measured zero.'
       : unit.startsWith('Index') ? 'An index of 104 means 4% above the prior-year base of 100. These bars show indexed movement, not revenue amounts.'
@@ -33,7 +33,7 @@ function renderDeepAnalysis(analysis) {
   setText('deepSummary', analysis.summary);
   setText('deepFocusTitle', analysis.focusTitle);
   setText('deepFocusText', analysis.focusText);
-  byId('deepGrid').innerHTML = analysis.cards.map(card => `<div class="deepCard"><div class="deepCardTop"><div class="deepLabel">${escapeHtml(card.label)}</div><div class="deepPriority ${escapeHtml(card.tone)}">${escapeHtml(card.priority)}</div></div><h4>${escapeHtml(card.title)}</h4><p>${escapeHtml(card.text)}</p><ul class="focusList">${card.items.map(item => `<li>${escapeHtml(item)}</li>`).join('')}</ul></div>`).join('');
+  byId('deepGrid').innerHTML = analysis.proposal ? strategyMarkup(analysis) : analysis.cards.map(card => `<div class="deepCard"><div class="deepCardTop"><div class="deepLabel">${escapeHtml(card.label)}</div><div class="deepPriority ${escapeHtml(card.tone)}">${escapeHtml(card.priority)}</div></div><h4>${escapeHtml(card.title)}</h4><p>${escapeHtml(card.text)}</p><ul class="focusList">${card.items.map(item => `<li>${escapeHtml(item)}</li>`).join('')}</ul></div>`).join('');
 }
 
 function setReportingLabels(curated) {
