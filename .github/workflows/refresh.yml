@@ -1,0 +1,76 @@
+name: Refresh CDS reports
+on:
+  workflow_dispatch:
+    inputs:
+      save:
+        description: Save verified reports and publish the updated site
+        type: boolean
+        default: false
+  schedule:
+    - cron: '37 9 * * 1-5'
+concurrency:
+  group: refresh-cds
+  cancel-in-progress: false
+permissions:
+  contents: read
+jobs:
+  refresh:
+    permissions:
+      contents: write
+    outputs:
+      published_sha: ${{ steps.save.outputs.published_sha }}
+    if: github.repository == 'yewnatam/Company-Data-and-Solutions' && github.ref == 'refs/heads/main' && (github.event_name == 'workflow_dispatch' || vars.CDS_ENABLE_REFRESH == 'true')
+    timeout-minutes: 90
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17.11
+        env:
+          POSTGRES_PASSWORD: cds_ci_only
+        ports: ['5432:5432']
+        options: --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      CDS_DATABASE_URL: postgresql://postgres:cds_ci_only@localhost:5432/postgres
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+      - run: pip install -r requirements.txt
+      - name: Load the saved roster
+        run: python -m cds build
+      - name: Check filings and stage valid editions
+        env:
+          SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
+        run: python -m cds.refresh --apply
+      - name: Save audit for review
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: refresh-audit
+          path: .build/refresh.json
+          include-hidden-files: true
+          retention-days: 10
+      - name: Test the complete candidate
+        run: |
+          python -m unittest discover -s tests
+          python -m cds build
+          CDS_PREBUILT=1 node --test tests/web.test.cjs
+          node scripts/package.mjs --pack
+          node scripts/package.mjs
+          cmp public/index.html dist/index.html
+      - name: Save only verified updates in this repository
+        id: save
+        if: github.event_name == 'schedule' || inputs.save
+        run: |
+          git add data/editions
+          if git diff --cached --quiet; then exit 0; fi
+          git add release/manifest.json release/site.html.gz
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'data: refresh verified CDS earnings reports'
+          git push origin HEAD:main
+          echo "published_sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
